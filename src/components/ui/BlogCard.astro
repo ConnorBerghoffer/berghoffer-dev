@@ -1,0 +1,52 @@
+---
+import type { BlogPost } from '../../data/content';
+
+export interface Props {
+  post: BlogPost;
+  showExcerpt?: boolean;
+}
+
+const { post, showExcerpt = true } = Astro.props;
+
+const formatDate = (dateString: string) => {
+  const date = new Date(dateString);
+  return date.toLocaleDateString('en-US', {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric'
+  });
+};
+---
+
+<article class="bg-white dark:bg-darkBeige rounded-lg shadow-md p-8 hover:shadow-lg transition-shadow duration-300">
+  <div class="flex items-center gap-2 mb-4">
+    <span class="inline-block bg-warmBrown dark:bg-darkGold text-white text-xs px-2 py-1 rounded">
+      {post.category.toUpperCase()}
+    </span>
+    <span class="text-gray-500 dark:text-gray-400 text-sm">{post.readTime} min read</span>
+  </div>
+  
+  <h2 class="text-2xl font-semibold mb-4 text-charcoal dark:text-darkCream">{post.title}</h2>
+  
+  <p class="text-gray-600 dark:text-gray-400 mb-4">Published on {formatDate(post.publishedAt)}</p>
+  
+  {showExcerpt && (
+    <p class="text-gray-700 dark:text-gray-300 mb-4">{post.excerpt}</p>
+  )}
+  
+  <div class="flex items-center justify-between">
+    <a 
+      href={`/blog/${post.slug}`} 
+      class="text-warmBrown dark:text-darkGold hover:text-cognac dark:hover:text-darkCognac font-medium transition-colors"
+    >
+      Read More →
+    </a>
+    <div class="flex gap-2">
+      {post.tags.slice(0, 2).map(tag => (
+        <span class="text-xs bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 px-2 py-1 rounded">
+          #{tag}
+        </span>
+      ))}
+    </div>
+  </div>
+</article>

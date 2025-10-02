@@ -1,0 +1,70 @@
+---
+import { ArrowDownIcon } from "lucide-react";
+import { BREAKPOINTS } from '../../types/breakpoints';
+---
+
+<div class="w-full h-screen p-6 sm:p-12 lg:p-24 relative">
+    <div class="fixed inset-0 h-0 top-1/2 w-full border-b-[1px] border-white z-20"/>
+    <div class="w-full h-full bg-black flex flex-col relative z-10">
+        <!-- Hero Title - Using responsive design system -->
+        <div class="pl-0 sm:pl-12 lg:pl-24 flex-1 flex items-end justify-start">
+            <h1 class="w-full max-w-4xl lg:w-[43.688rem] translate-y-3 leading-none relative font-satoshi text-whitesmoke text-left inline-block
+                       text-4xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-[9.375rem]">
+                Hi! I'm Connor
+            </h1>
+        </div>
+        
+        <!-- Hero Description - Using responsive design system -->
+        <div class="pl-0 sm:pl-12 lg:pl-24 flex-1 flex items-start justify-start">
+            <p class="w-full max-w-2xl lg:w-[33.375rem] pt-8 leading-relaxed relative font-satoshi text-left inline-block
+                      text-base sm:text-lg md:text-xl lg:text-2xl xl:text-[1.625rem]">
+                I help businesses grow through strategic technology solutions. From startup co-founder to product specialist, I understand what it takes to build successful digital products.
+            </p>
+        </div>
+        
+        <!-- CTA Button - Responsive positioning with breakpoint system -->
+        <div class="absolute flex items-center flex-col active:text-white leading-none justify-center 
+                    right-6 sm:right-12 lg:right-48 top-1/2 
+                    w-32 h-32 sm:w-40 sm:h-40 lg:w-48 lg:h-48 
+                    -translate-y-24 border-2 border-white rounded-full bg-none 
+                    hover:bg-white text-white active:scale-95 active:bg-black cursor-pointer 
+                    hover:text-black active:transition-none hover:transition-all duration-200
+                    max-sm:hidden">
+            <p class="text-sm sm:text-base leading-none -translate-y-2">click</p>
+            <p class="text-sm sm:text-base leading-none">me</p>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Use breakpoint system for consistent responsive behavior */
+    @media (max-width: 375px) {
+        h1 {
+            font-size: 2.5rem !important;
+            line-height: 0.9 !important;
+        }
+        
+        p {
+            font-size: 0.875rem !important;
+            line-height: 1.4 !important;
+        }
+    }
+    
+    /* Ensure proper spacing on mobile */
+    @media (max-width: 1023px) {
+        .pl-0 {
+            padding-left: 0;
+        }
+    }
+    
+    /* Large desktop optimizations */
+    @media (min-width: 1920px) {
+        h1 {
+            font-size: 10rem !important;
+        }
+        
+        p {
+            font-size: 1.75rem !important;
+        }
+    }
+</style>

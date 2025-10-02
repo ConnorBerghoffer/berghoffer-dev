@@ -1,0 +1,126 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { workProjects, getContentStats } from '../data/content';
+import ProjectCard from '../components/ui/ProjectCard.astro';
+
+const stats = getContentStats();
+const categories = stats.categories.projects;
+---
+
+<Layout 
+  title="Projects - Real Startup & Technology Solutions | Connor Berghoffer"
+  description="Featured projects including Propel Music, SureThing, MotoHub, and Connekt NZ. Real case studies from a startup co-founder and strategic technology partner."
+>
+  <main class="min-h-screen bg-warmBeige dark:bg-darkBeige">
+    <div class="container mx-auto px-8 py-16">
+      <div class="mb-12">
+        <h1 class="text-4xl font-bold text-charcoal dark:text-darkCream mb-4">Projects</h1>
+        <p class="text-lg text-charcoal/70 dark:text-darkCream/70">
+          Real startup projects and case studies from a strategic technology partner and startup co-founder
+        </p>
+      </div>
+      
+      <!-- Search and Filter -->
+      <div class="mb-12 space-y-6">
+        <!-- Search Bar -->
+        <div class="max-w-md">
+          <input 
+            type="text" 
+            id="project-search" 
+            placeholder="Search projects..." 
+            class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-charcoal dark:text-darkCream focus:outline-none focus:ring-2 focus:ring-orange-500"
+          />
+        </div>
+        
+        <!-- Category Filter -->
+        <div class="flex flex-wrap gap-4">
+          <button 
+            class="category-filter bg-orange-500 text-white px-6 py-2 rounded-full font-semibold transition-colors"
+            data-category="all"
+          >
+            All ({workProjects.length})
+          </button>
+          {categories.map((category) => {
+            const count = workProjects.filter(project => project.category === category).length;
+            return (
+              <button 
+                class="category-filter bg-gray-200 dark:bg-gray-700 text-charcoal dark:text-darkCream hover:bg-orange-500 hover:text-white px-6 py-2 rounded-full font-semibold transition-colors"
+                data-category={category}
+              >
+                {category} ({count})
+              </button>
+            );
+          })}
+        </div>
+      </div>
+      
+      <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {workProjects.map((project) => (
+          <div data-category={project.category} data-search={project.title.toLowerCase() + ' ' + project.description.toLowerCase()}>
+            <ProjectCard project={project} />
+          </div>
+        ))}
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // Search and filter functionality
+    document.addEventListener('DOMContentLoaded', function() {
+      const searchInput = document.getElementById('project-search') as HTMLInputElement;
+      const filterButtons = document.querySelectorAll('.category-filter');
+      const projectCards = document.querySelectorAll('[data-category]');
+      
+      if (!searchInput) return;
+      
+      // Search functionality
+      searchInput.addEventListener('input', function(this: HTMLInputElement) {
+        const searchTerm = this.value.toLowerCase();
+        const selectedCategory = document.querySelector('.category-filter.bg-orange-500')?.getAttribute('data-category') || 'all';
+        
+        projectCards.forEach(card => {
+          const searchData = card.getAttribute('data-search');
+          const category = card.getAttribute('data-category');
+          const matchesSearch = searchData?.includes(searchTerm) || false;
+          const matchesCategory = selectedCategory === 'all' || category === selectedCategory;
+          
+          if (matchesSearch && matchesCategory) {
+            (card as HTMLElement).style.display = 'block';
+          } else {
+            (card as HTMLElement).style.display = 'none';
+          }
+        });
+      });
+      
+      // Category filtering
+      filterButtons.forEach(button => {
+        button.addEventListener('click', function(this: HTMLElement) {
+          const selectedCategory = this.getAttribute('data-category');
+          const searchTerm = searchInput.value.toLowerCase();
+          
+          // Update button states
+          filterButtons.forEach(btn => {
+            btn.classList.remove('bg-orange-500', 'text-white');
+            btn.classList.add('bg-gray-200', 'dark:bg-gray-700', 'text-charcoal', 'dark:text-darkCream');
+          });
+          this.classList.remove('bg-gray-200', 'dark:bg-gray-700', 'text-charcoal', 'dark:text-darkCream');
+          this.classList.add('bg-orange-500', 'text-white');
+          
+          // Filter projects
+          projectCards.forEach(card => {
+            const searchData = card.getAttribute('data-search');
+            const category = card.getAttribute('data-category');
+            const matchesSearch = searchData?.includes(searchTerm) || false;
+            const matchesCategory = selectedCategory === 'all' || category === selectedCategory;
+            
+            if (matchesSearch && matchesCategory) {
+              (card as HTMLElement).style.display = 'block';
+            } else {
+              (card as HTMLElement).style.display = 'none';
+            }
+          });
+        });
+      });
+    });
+  </script>
+</Layout>

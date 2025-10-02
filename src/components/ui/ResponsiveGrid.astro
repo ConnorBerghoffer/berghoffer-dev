@@ -1,0 +1,29 @@
+---
+import { BREAKPOINTS } from '../../types/breakpoints';
+
+export interface Props {
+  class?: string;
+  gap?: string;
+  mobileCols?: number;
+  desktopCols?: number;
+  largeDesktopCols?: number;
+  direction?: 'horizontal' | 'vertical';
+}
+
+const { 
+  class: className = '',
+  gap = 'gap-8',
+  mobileCols = 1,
+  desktopCols = 2,
+  largeDesktopCols = 4,
+  direction = 'vertical'
+} = Astro.props;
+
+const gridClasses = direction === 'horizontal' 
+  ? `flex flex-wrap ${gap} ${className}`
+  : `grid grid-cols-${mobileCols} md:grid-cols-${desktopCols} lg:grid-cols-${largeDesktopCols} ${gap} ${className}`;
+---
+
+<div class={gridClasses}>
+  <slot />
+</div>

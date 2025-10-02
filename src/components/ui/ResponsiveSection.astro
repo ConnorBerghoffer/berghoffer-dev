@@ -1,0 +1,28 @@
+---
+import { BREAKPOINTS } from '../../types/breakpoints';
+
+export interface Props {
+  id: string;
+  class?: string;
+  minHeight?: string;
+  backgroundColor?: string;
+  padding?: string;
+}
+
+const { 
+  id, 
+  class: className = '', 
+  minHeight = 'min-h-screen',
+  backgroundColor = 'bg-black',
+  padding = 'py-16'
+} = Astro.props;
+---
+
+<section 
+  id={id} 
+  class={`${minHeight} ${backgroundColor} relative z-30 ${className}`}
+>
+  <div class={`container mx-auto px-4 ${padding}`}>
+    <slot />
+  </div>
+</section>

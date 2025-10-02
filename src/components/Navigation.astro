@@ -1,0 +1,131 @@
+---
+const pathname = Astro.url.pathname;
+
+// Navigation items - different for homepage vs other pages
+const isHomepage = pathname === '/';
+const navItems = isHomepage ? [
+  { href: '#home', label: 'HOME' },
+  { href: '#about', label: 'ABOUT' },
+  { href: '#show', label: 'SHOW' },
+  { href: '#edge', label: 'EDGE' },
+  { href: '#service', label: 'SERVICE' },
+  { href: '#brands', label: 'BRANDS' },
+  { href: '#news', label: 'NEWS' },
+  { href: '#assets', label: 'ASSETS' },
+  { href: '#contact', label: 'CONTACT', extraSpacing: true }
+] : [
+  { href: '/', label: 'HOME' },
+  { href: '/#about', label: 'ABOUT' },
+  { href: '/projects', label: 'PROJECTS' },
+  { href: '/services', label: 'SERVICES' },
+  { href: '/blog', label: 'BLOG' },
+  { href: '/products', label: 'PRODUCTS' },
+  { href: '/contact', label: 'CONTACT', extraSpacing: true }
+];
+
+const baseClasses = 'text-[1rem] transition-colors duration-200 [transform:_rotate(-90deg)] cursor-pointer scroll-smooth text-left';
+const activeClasses = '';
+const inactiveClasses = '';
+---
+
+<!-- Desktop Navigation -->
+<nav class="hidden lg:flex fixed top-0 left-0 h-screen w-12 flex-col pt-4 z-50" id="main-nav">
+    <div class="h-1/2 flex flex-col justify-center items-center" id="nav-container">
+            {navItems.map((item, index) => (
+              <a 
+                href={item.href} 
+                class={`${baseClasses} py-4 ${inactiveClasses} text-gray-500 hover:text-warmBrown dark:hover:text-darkGold transition-colors duration-200`}
+                data-section={item.href.replace('#', '').replace('/', '')}
+                data-index={index}
+              >
+                {item.label}
+              </a>
+            ))}
+    </div>
+</nav>
+
+<!-- Mobile Navigation -->
+<nav class="lg:hidden fixed top-0 left-0 right-0 h-16 bg-charcoal/90 dark:bg-darkCharcoal/90 backdrop-blur-sm z-50 flex items-center justify-between px-4">
+    <div class="text-white font-bold text-lg">Berghoffer</div>
+    <button id="mobile-menu-toggle" class="text-white p-2 hover:text-warmBrown dark:hover:text-darkGold transition-colors">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+    </button>
+</nav>
+
+<!-- Mobile Menu Overlay -->
+<div id="mobile-menu" class="lg:hidden fixed inset-0 bg-charcoal/95 dark:bg-darkCharcoal/95 backdrop-blur-sm z-40 hidden">
+    <div class="flex flex-col items-center justify-center h-full space-y-8">
+        {navItems.map((item, index) => (
+          <a 
+            href={item.href} 
+            class="text-white text-2xl font-medium hover:text-warmBrown dark:hover:text-darkGold transition-colors"
+            data-section={item.href.replace('#', '').replace('/', '')}
+            data-index={index}
+          >
+            {item.label}
+          </a>
+        ))}
+    </div>
+</div>
+
+<script>
+  import { initializeMovingNavigation } from '../scripts/navigation';
+  
+  // Mobile menu functionality
+  function initializeMobileMenu() {
+    const mobileMenuToggle = document.getElementById('mobile-menu-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const mobileNavLinks = mobileMenu?.querySelectorAll('a[data-section]');
+    
+    if (mobileMenuToggle && mobileMenu) {
+      mobileMenuToggle.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+      
+      // Close menu when clicking on links
+      mobileNavLinks?.forEach(link => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+        });
+      });
+      
+      // Close menu when clicking outside
+      mobileMenu.addEventListener('click', (e) => {
+        if (e.target === mobileMenu) {
+          mobileMenu.classList.add('hidden');
+        }
+      });
+    }
+  }
+  
+  // Initialize GSAP and navigation
+  import('../scripts/gsap-setup').then(() => {
+    initializeMovingNavigation();
+  }).catch((error) => {
+    console.warn('GSAP failed to load, using fallback navigation:', error);
+    // Fallback: simple scroll behavior without animations
+    document.querySelectorAll('nav a[data-section]').forEach(link => {
+      link.addEventListener('click', (e) => {
+        const href = link.getAttribute('href');
+        const targetSection = link.getAttribute('data-section');
+        
+        // If it's a hash link (homepage sections), prevent default and scroll
+        if (href && href.startsWith('#')) {
+          e.preventDefault();
+          if (targetSection) {
+            const targetElement = document.getElementById(targetSection);
+            if (targetElement) {
+              targetElement.scrollIntoView({ behavior: 'smooth' });
+            }
+          }
+        }
+        // If it's a regular link, let it navigate normally
+      });
+    });
+  });
+  
+  // Initialize mobile menu
+  document.addEventListener('DOMContentLoaded', initializeMobileMenu);
+</script>

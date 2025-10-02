@@ -1,0 +1,71 @@
+---
+import type { WorkProject } from '../../data/content';
+
+export interface Props {
+  project: WorkProject;
+  showDescription?: boolean;
+}
+
+const { project, showDescription = true } = Astro.props;
+---
+
+<div class="bg-white dark:bg-darkBeige rounded-lg shadow-md p-6 hover:shadow-lg transition-shadow duration-300">
+  <div class="flex items-center gap-2 mb-4">
+    <span class="inline-block bg-warmBrown dark:bg-darkGold text-white text-xs px-2 py-1 rounded">
+      {project.category.toUpperCase()}
+    </span>
+    <span class="text-gray-500 dark:text-gray-400 text-sm">{project.year}</span>
+  </div>
+  
+  <h3 class="text-xl font-semibold mb-4 text-charcoal dark:text-darkCream">{project.title}</h3>
+  
+  {showDescription && (
+    <p class="text-gray-600 dark:text-gray-400 mb-4">{project.description}</p>
+  )}
+  
+  {project.client && (
+    <p class="text-sm text-gray-500 dark:text-gray-400 mb-4">Client: {project.client}</p>
+  )}
+  
+  <div class="flex flex-wrap gap-2 mb-4">
+    {project.technologies.slice(0, 3).map(tech => (
+      <span class="text-xs bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 px-2 py-1 rounded">
+        {tech}
+      </span>
+    ))}
+    {project.technologies.length > 3 && (
+      <span class="text-xs text-gray-500 dark:text-gray-400">+{project.technologies.length - 3} more</span>
+    )}
+  </div>
+  
+  <div class="flex items-center justify-between">
+    <a 
+      href={`/work/${project.slug}`} 
+      class="text-warmBrown dark:text-darkGold hover:text-cognac dark:hover:text-darkCognac font-medium transition-colors"
+    >
+      View Project →
+    </a>
+    <div class="flex gap-2">
+      {project.liveUrl && (
+        <a 
+          href={project.liveUrl} 
+          target="_blank" 
+          rel="noopener noreferrer"
+          class="text-xs bg-warmBrown dark:bg-darkGold text-white px-2 py-1 rounded hover:bg-cognac dark:hover:bg-darkCognac transition-colors"
+        >
+          Live Site
+        </a>
+      )}
+      {project.githubUrl && (
+        <a 
+          href={project.githubUrl} 
+          target="_blank" 
+          rel="noopener noreferrer"
+          class="text-xs bg-gray-800 dark:bg-gray-700 text-white px-2 py-1 rounded hover:bg-gray-900 dark:hover:bg-gray-600 transition-colors"
+        >
+          GitHub
+        </a>
+      )}
+    </div>
+  </div>
+</div>

@@ -1,0 +1,36 @@
+---
+export interface Props {
+  category: string;
+  items: Array<{
+    title: string;
+    description: string;
+    href: string;
+    gradientFrom: string;
+    gradientTo: string;
+    icon?: string;
+    text?: string;
+  }>;
+}
+
+const { category, items } = Astro.props;
+---
+
+<div class="showcase-content grid grid-cols-4 gap-8" data-category={category}>
+  {items.map((item, index) => (
+    <div class="work-item group" data-index={index}>
+      <div class="aspect-square flex items-center justify-center border-b border-gray-300">
+        <div class="text-gray-600 text-lg font-medium">{item.title}</div>
+      </div>
+      <div class="p-6">
+        <div class="flex justify-between items-start">
+          <div>
+            <h3 class="text-[#f3f3f3] text-xl font-semibold mb-2">{item.title}</h3>
+            <p class="text-[#595959] text-sm">{item.description}</p>
+          </div>
+          <a href={item.href} class="text-white underline text-sm transition-colors duration-200">Learn more</a>
+        </div>
+      </div>
+    </div>
+  ))}
+</div>
+

@@ -1,0 +1,144 @@
+---
+// Contact section component - contact information and CTA
+import { BREAKPOINTS } from '../../types/breakpoints';
+---
+
+<section id="contact" class="min-h-screen relative z-30" style="background-color: #272727;">
+  <div class="w-full h-full relative px-6 sm:px-12 lg:px-24 py-12 lg:py-24">
+    <!-- Header -->
+    <div class="text-center mb-16">
+      <h2 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-6">Contact</h2>
+      <p class="text-lg text-gray-300 max-w-3xl mx-auto">
+        Ready to start your next project? Let's discuss how I can help your business grow with a custom web solution.
+      </p>
+    </div>
+    
+    <!-- Contact Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 mb-16">
+      <!-- Left Column - Contact Info -->
+      <div class="space-y-8">
+        <div class="flex items-start gap-4">
+          <div class="w-12 h-12 bg-warmBrown rounded-lg flex items-center justify-center flex-shrink-0">
+            <span class="text-white text-xl">📧</span>
+          </div>
+          <div>
+            <h3 class="text-xl font-semibold text-white mb-2">Email</h3>
+            <a href="mailto:hello@berghoffer.dev" class="text-gray-300 hover:text-warmBrown transition-colors">
+              hello@berghoffer.dev
+            </a>
+            <p class="text-sm text-gray-400 mt-1">Response within 24 hours</p>
+          </div>
+        </div>
+        
+        <div class="flex items-start gap-4">
+          <div class="w-12 h-12 bg-warmBrown rounded-lg flex items-center justify-center flex-shrink-0">
+            <span class="text-white text-xl">📍</span>
+          </div>
+          <div>
+            <h3 class="text-xl font-semibold text-white mb-2">Location</h3>
+            <p class="text-gray-300">Auckland, New Zealand</p>
+            <p class="text-sm text-gray-400 mt-1">Serving clients nationwide</p>
+          </div>
+        </div>
+        
+        <div class="flex items-start gap-4">
+          <div class="w-12 h-12 bg-warmBrown rounded-lg flex items-center justify-center flex-shrink-0">
+            <span class="text-white text-xl">⏰</span>
+          </div>
+          <div>
+            <h3 class="text-xl font-semibold text-white mb-2">Availability</h3>
+            <p class="text-gray-300">Monday - Friday</p>
+            <p class="text-sm text-gray-400 mt-1">9:00 AM - 6:00 PM NZST</p>
+          </div>
+        </div>
+        
+        <!-- Services Quick List -->
+        <div class="bg-gray-800 rounded-lg p-6">
+          <h4 class="text-lg font-semibold text-white mb-4">What I Offer</h4>
+          <ul class="space-y-2 text-gray-300">
+            <li class="flex items-center gap-2">
+              <span class="text-warmBrown text-sm">•</span>
+              <span>Custom Web Development</span>
+            </li>
+            <li class="flex items-center gap-2">
+              <span class="text-warmBrown text-sm">•</span>
+              <span>E-commerce Solutions</span>
+            </li>
+            <li class="flex items-center gap-2">
+              <span class="text-warmBrown text-sm">•</span>
+              <span>Brand Design & Identity</span>
+            </li>
+            <li class="flex items-center gap-2">
+              <span class="text-warmBrown text-sm">•</span>
+              <span>SEO & Performance Optimization</span>
+            </li>
+            <li class="flex items-center gap-2">
+              <span class="text-warmBrown text-sm">•</span>
+              <span>Ongoing Maintenance & Support</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+      
+      <!-- Right Column - CTA -->
+      <div class="bg-gray-800 rounded-lg p-8">
+        <h3 class="text-2xl font-semibold text-white mb-6">Start Your Project</h3>
+        <p class="text-gray-300 mb-6">
+          Every great project starts with a conversation. Tell me about your business goals and I'll show you how we can achieve them together.
+        </p>
+        
+        <div class="space-y-4 mb-8">
+          <div class="flex items-center gap-3">
+            <span class="text-warmBrown text-xl">✓</span>
+            <span class="text-gray-300">Free initial consultation</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="text-warmBrown text-xl">✓</span>
+            <span class="text-gray-300">Detailed project proposal</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="text-warmBrown text-xl">✓</span>
+            <span class="text-gray-300">Transparent pricing & timeline</span>
+          </div>
+        </div>
+        
+        <div class="space-y-4">
+          <a 
+            href="/contact" 
+            class="block w-full bg-warmBrown text-white text-center py-3 px-6 rounded-lg hover:bg-cognac transition-colors font-medium"
+          >
+            Get Started Today
+          </a>
+          <a 
+            href="mailto:hello@berghoffer.dev" 
+            class="block w-full border border-warmBrown text-warmBrown text-center py-3 px-6 rounded-lg hover:bg-warmBrown hover:text-white transition-colors font-medium"
+          >
+            Send Email
+          </a>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Bottom CTA -->
+    <div class="text-center bg-gray-800 rounded-lg p-8">
+      <h3 class="text-2xl font-semibold text-white mb-4">Ready to Transform Your Business?</h3>
+      <p class="text-gray-300 mb-6 max-w-2xl mx-auto">
+        Join the growing number of New Zealand businesses that have transformed their online presence with custom web solutions.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a 
+          href="/contact" 
+          class="bg-warmBrown text-white px-8 py-3 rounded-lg hover:bg-cognac transition-colors font-medium"
+        >
+          Start Your Project
+        </a>
+        <a 
+          href="/projects" 
+          class="border border-warmBrown text-warmBrown px-8 py-3 rounded-lg hover:bg-warmBrown hover:text-white transition-colors font-medium"
+        >
+          View My Work
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

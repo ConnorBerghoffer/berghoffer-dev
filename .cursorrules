@@ -1,0 +1,46 @@
+# Cursor Rules for berghoffer-dev
+
+## Responsive Design Breakpoints
+
+- ALWAYS use the defined breakpoint constants from `src/types/breakpoints.ts`
+- Large Desktop breakpoint: `(min-device-width: 1920px)` - use `BREAKPOINTS.largeDesktop`
+- Desktop breakpoint: `(min-device-width: 1024px) and (max-device-width: 1919px)` - use `BREAKPOINTS.desktop`
+- Mobile breakpoint: `(max-device-width: 1023px)` - use `BREAKPOINTS.mobile`
+- Small Mobile breakpoint: `(max-device-width: 375px)` - use `BREAKPOINTS.smallMobile`
+- NEVER hardcode breakpoint values - always import from breakpoints config
+- Use `useResponsive()` hook for responsive logic in React components
+- Use `ResponsiveProvider` to wrap components that need breakpoint detection
+- Use `LargeDesktopOnly`, `DesktopOnly`, `MobileOnly`, and `SmallMobileOnly` components for conditional rendering
+
+## Code Quality
+
+- Keep files under 300 lines
+- Use proper TypeScript types - never use 'any'
+- Fix linter warnings instead of suppressing them
+- Break complex functionality into smaller, focused components
+- Maintain clean separation of concerns
+
+## File Organization
+
+- Check if code/files exist before creating new ones
+- Prefer editing existing files over creating new ones
+- Use absolute paths when possible
+- Keep components focused and modular
+
+## Development Workflow
+
+- Only run lint (not build) after edits to avoid breaking dev server
+- Don't run server automatically - user is already running it
+- Don't create new files until verifying they don't already exist
+- Paste code inline in chat instead of writing to files when possible
+
+## Responsive Design Implementation
+
+When working on responsive design:
+
+1. Import breakpoint constants: `import { BREAKPOINTS } from '../types/breakpoints'`
+2. Use ResponsiveProvider to wrap components needing breakpoint detection
+3. Use useResponsive() hook for responsive logic
+4. Use LargeDesktopOnly/DesktopOnly/MobileOnly/SmallMobileOnly for conditional rendering
+5. Always test all breakpoints: 1920px+, 1024px-1919px, up to 1023px, up to 375px
+6. Use Tailwind classes with breakpoint prefixes: `xl:` for large desktop, `lg:` for desktop, `max-lg:` for mobile, `max-sm:` for small mobile

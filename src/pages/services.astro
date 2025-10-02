@@ -1,0 +1,273 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { services } from '../data/content';
+---
+
+<Layout 
+  title="Services - Strategic Technology Solutions | Connor Berghoffer"
+  description="Strategic technology services including product strategy, full-stack development, startup consulting, and technical leadership for growing businesses."
+>
+  <main class="min-h-screen bg-warmBeige dark:bg-darkBeige">
+    <!-- Hero Section -->
+    <section class="relative py-16 lg:py-24">
+      <div class="container mx-auto px-8">
+        <div class="max-w-4xl mx-auto text-center">
+          <h1 class="text-4xl lg:text-6xl font-bold text-charcoal dark:text-darkCream mb-8">
+            Strategic Technology Services
+          </h1>
+          <p class="text-xl lg:text-2xl text-charcoal/70 dark:text-darkCream/70 leading-relaxed">
+            I help businesses grow through strategic technology solutions. From startup co-founder to product specialist, I understand what it takes to build successful digital products.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Grid -->
+    <section class="py-16 lg:py-24">
+      <div class="container mx-auto px-8">
+        <div class="max-w-6xl mx-auto">
+          <div class="grid md:grid-cols-2 gap-8">
+            {services.map((service) => (
+              <div class="bg-white dark:bg-gray-800 p-8 rounded-lg shadow-lg hover:shadow-xl transition-shadow">
+                <div class="flex items-center mb-6">
+                  <div class="text-4xl mr-4">{service.icon}</div>
+                  <div>
+                    <h3 class="text-2xl font-bold text-charcoal dark:text-darkCream mb-2">
+                    {service.title}
+                  </h3>
+                    <p class="text-charcoal/70 dark:text-darkCream/70">
+                      {service.description}
+                    </p>
+                  </div>
+                </div>
+                
+                <div class="mb-6">
+                  <h4 class="font-semibold text-charcoal dark:text-darkCream mb-3">What's Included:</h4>
+                  <ul class="space-y-2">
+                  {service.features.map((feature) => (
+                      <li class="flex items-center text-charcoal/80 dark:text-darkCream/80">
+                        <svg class="w-4 h-4 text-green-500 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                          <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                        </svg>
+                        {feature}
+                    </li>
+                  ))}
+                </ul>
+                </div>
+                
+                {service.pricing && (
+                  <div class="border-t border-charcoal/10 dark:border-darkCream/10 pt-4">
+                    <div class="flex items-center justify-between">
+                      <span class="text-charcoal/70 dark:text-darkCream/70">Starting from</span>
+                      <span class="text-2xl font-bold text-charcoal dark:text-darkCream">
+                        ${service.pricing.starting.toLocaleString()} {service.pricing.currency}
+                      </span>
+                    </div>
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Process Section -->
+    <section class="py-16 lg:py-24 bg-white dark:bg-gray-800">
+      <div class="container mx-auto px-8">
+        <div class="max-w-4xl mx-auto">
+          <h2 class="text-3xl lg:text-4xl font-bold text-charcoal dark:text-darkCream mb-12 text-center">
+            My Process
+          </h2>
+          
+          <div class="space-y-8">
+            <div class="flex items-start gap-6">
+              <div class="flex-shrink-0 w-12 h-12 bg-blue-500 rounded-full flex items-center justify-center">
+                <span class="text-white font-bold">1</span>
+              </div>
+              <div>
+                <h3 class="text-xl font-bold text-charcoal dark:text-darkCream mb-2">
+                  Discovery & Strategy
+                </h3>
+                <p class="text-charcoal/70 dark:text-darkCream/70">
+                  We start with understanding your business goals, current challenges, and technical requirements. I'll analyze your needs and create a strategic roadmap for your technology solution.
+                </p>
+              </div>
+            </div>
+            
+            <div class="flex items-start gap-6">
+              <div class="flex-shrink-0 w-12 h-12 bg-green-500 rounded-full flex items-center justify-center">
+                <span class="text-white font-bold">2</span>
+              </div>
+              <div>
+                <h3 class="text-xl font-bold text-charcoal dark:text-darkCream mb-2">
+                  Technical Architecture
+                </h3>
+                <p class="text-charcoal/70 dark:text-darkCream/70">
+                  I design a scalable technical architecture that supports your business goals. This includes technology selection, system design, and development planning.
+                </p>
+              </div>
+            </div>
+            
+            <div class="flex items-start gap-6">
+              <div class="flex-shrink-0 w-12 h-12 bg-purple-500 rounded-full flex items-center justify-center">
+                <span class="text-white font-bold">3</span>
+              </div>
+              <div>
+                <h3 class="text-xl font-bold text-charcoal dark:text-darkCream mb-2">
+                  Development & Implementation
+                </h3>
+                <p class="text-charcoal/70 dark:text-darkCream/70">
+                  I build your solution using modern technologies and best practices. You'll receive regular updates and have the opportunity to provide feedback throughout the process.
+                </p>
+              </div>
+            </div>
+            
+            <div class="flex items-start gap-6">
+              <div class="flex-shrink-0 w-12 h-12 bg-orange-500 rounded-full flex items-center justify-center">
+                <span class="text-white font-bold">4</span>
+              </div>
+              <div>
+                <h3 class="text-xl font-bold text-charcoal dark:text-darkCream mb-2">
+                  Launch & Optimization
+                </h3>
+                <p class="text-charcoal/70 dark:text-darkCream/70">
+                  I help you launch your solution and optimize it for performance and user experience. Ongoing support ensures your technology continues to drive business growth.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Work With Me -->
+    <section class="py-16 lg:py-24">
+      <div class="container mx-auto px-8">
+        <div class="max-w-4xl mx-auto">
+          <h2 class="text-3xl lg:text-4xl font-bold text-charcoal dark:text-darkCream mb-12 text-center">
+            Why Work With Me?
+          </h2>
+          
+          <div class="grid md:grid-cols-2 gap-8">
+            <div class="bg-white dark:bg-gray-800 p-8 rounded-lg shadow-lg">
+              <h3 class="text-2xl font-bold text-charcoal dark:text-darkCream mb-4">
+                🎯 Strategic Thinking
+              </h3>
+              <p class="text-charcoal/70 dark:text-darkCream/70">
+                I don't just build technology - I build solutions that drive business growth. Every technical decision is evaluated through a business lens, considering time to market, scalability, and long-term value.
+              </p>
+            </div>
+            
+            <div class="bg-white dark:bg-gray-800 p-8 rounded-lg shadow-lg">
+              <h3 class="text-2xl font-bold text-charcoal dark:text-darkCream mb-4">
+                🚀 Entrepreneurial Experience
+              </h3>
+              <p class="text-charcoal/70 dark:text-darkCream/70">
+                I've built companies from the ground up, not just worked for them. This gives me unique insights into startup challenges, technical leadership, and the balance between innovation and execution.
+              </p>
+            </div>
+            
+            <div class="bg-white dark:bg-gray-800 p-8 rounded-lg shadow-lg">
+              <h3 class="text-2xl font-bold text-charcoal dark:text-darkCream mb-4">
+                🎨 Cross-Industry Experience
+              </h3>
+              <p class="text-charcoal/70 dark:text-darkCream/70">
+                From music to legal tech, I've worked across diverse industries. This cross-pollination of ideas leads to innovative solutions and unique perspectives on common problems.
+              </p>
+            </div>
+            
+            <div class="bg-white dark:bg-gray-800 p-8 rounded-lg shadow-lg">
+              <h3 class="text-2xl font-bold text-charcoal dark:text-darkCream mb-4">
+                🔧 Technical Depth
+              </h3>
+              <p class="text-charcoal/70 dark:text-darkCream/70">
+                I've worked with everything from Bluetooth car diagnostics to NFC social media apps. This technical breadth allows me to choose the right solution for each unique challenge.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing Information -->
+    <section class="py-16 lg:py-24 bg-white dark:bg-gray-800">
+      <div class="container mx-auto px-8">
+        <div class="max-w-4xl mx-auto">
+          <h2 class="text-3xl lg:text-4xl font-bold text-charcoal dark:text-darkCream mb-12 text-center">
+            Investment & Timeline
+          </h2>
+          
+          <div class="grid md:grid-cols-3 gap-8">
+            <div class="bg-warmBeige dark:bg-darkBeige p-8 rounded-lg text-center">
+              <h3 class="text-xl font-bold text-charcoal dark:text-darkCream mb-4">Consulting</h3>
+              <div class="text-3xl font-bold text-blue-500 mb-2">$200/hr</div>
+              <p class="text-charcoal/70 dark:text-darkCream/70 mb-4">Strategic technology consulting</p>
+              <ul class="text-sm text-charcoal/70 dark:text-darkCream/70 space-y-1">
+                <li>• Product strategy</li>
+                <li>• Technical architecture</li>
+                <li>• Code reviews</li>
+                <li>• Team training</li>
+              </ul>
+            </div>
+            
+            <div class="bg-warmBeige dark:bg-darkBeige p-8 rounded-lg text-center">
+              <h3 class="text-xl font-bold text-charcoal dark:text-darkCream mb-4">Development</h3>
+              <div class="text-3xl font-bold text-green-500 mb-2">$5,000+</div>
+              <p class="text-charcoal/70 dark:text-darkCream/70 mb-4">Full-stack development projects</p>
+              <ul class="text-sm text-charcoal/70 dark:text-darkCream/70 space-y-1">
+                <li>• Web applications</li>
+                <li>• Mobile apps</li>
+                <li>• API development</li>
+                <li>• Database design</li>
+              </ul>
+            </div>
+            
+            <div class="bg-warmBeige dark:bg-darkBeige p-8 rounded-lg text-center">
+              <h3 class="text-xl font-bold text-charcoal dark:text-darkCream mb-4">Startup Leadership</h3>
+              <div class="text-3xl font-bold text-purple-500 mb-2">$300/hr</div>
+              <p class="text-charcoal/70 dark:text-darkCream/70 mb-4">Technical co-founder services</p>
+              <ul class="text-sm text-charcoal/70 dark:text-darkCream/70 space-y-1">
+                <li>• Technical strategy</li>
+                <li>• Team building</li>
+                <li>• MVP development</li>
+                <li>• Product development</li>
+              </ul>
+            </div>
+          </div>
+          
+          <div class="mt-12 text-center">
+            <p class="text-charcoal/70 dark:text-darkCream/70 mb-6">
+              All projects include a free initial consultation to understand your needs and provide a detailed proposal.
+            </p>
+            <a href="/contact" class="bg-blue-500 hover:bg-blue-600 text-white px-8 py-4 rounded-lg font-semibold transition-colors">
+              Get Started Today
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-16 lg:py-24">
+      <div class="container mx-auto px-8">
+        <div class="max-w-4xl mx-auto text-center">
+          <h2 class="text-3xl lg:text-4xl font-bold text-charcoal dark:text-darkCream mb-8">
+            Ready to Build Something Great?
+          </h2>
+          <p class="text-xl text-charcoal/70 dark:text-darkCream/70 mb-8">
+            Let's discuss your project and how I can help your business grow through strategic technology solutions.
+          </p>
+          <div class="flex flex-col sm:flex-row gap-4 justify-center">
+            <a href="/contact" class="bg-blue-500 hover:bg-blue-600 text-white px-8 py-4 rounded-lg font-semibold transition-colors">
+              Start Your Project
+            </a>
+            <a href="/work" class="border-2 border-blue-500 text-blue-500 hover:bg-blue-500 hover:text-white px-8 py-4 rounded-lg font-semibold transition-colors">
+              View My Work
+            </a>
+          </div>
+        </div>
+    </div>
+    </section>
+  </main>
+</Layout>

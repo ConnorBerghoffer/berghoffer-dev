@@ -1,0 +1,184 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { getProjectBySlug } from '../../data/content';
+
+const project = getProjectBySlug('surething');
+---
+
+<Layout 
+  title={`${project?.title} - Connor Berghoffer`}
+  description={project?.longDescription}
+>
+  <main class="min-h-screen bg-warmBeige dark:bg-darkBeige">
+    <!-- Hero Section -->
+    <section class="relative py-16 lg:py-24">
+      <div class="container mx-auto px-8">
+        <div class="max-w-4xl mx-auto">
+          <div class="mb-8">
+            <a href="/work" class="text-blue-500 hover:text-blue-600 transition-colors">
+              ← Back to Work
+            </a>
+          </div>
+          
+          <h1 class="text-4xl lg:text-6xl font-bold text-charcoal dark:text-darkCream mb-6">
+            {project?.title}
+          </h1>
+          
+          <p class="text-xl lg:text-2xl text-charcoal/70 dark:text-darkCream/70 mb-8">
+            {project?.longDescription}
+          </p>
+          
+          <div class="flex flex-wrap gap-4 mb-8">
+            {project?.technologies.map((tech) => (
+              <span class="bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-200 px-3 py-1 rounded-full text-sm">
+                {tech}
+              </span>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Project Details -->
+    <section class="py-16 lg:py-24 bg-white dark:bg-gray-800">
+      <div class="container mx-auto px-8">
+        <div class="max-w-4xl mx-auto">
+          <h2 class="text-3xl lg:text-4xl font-bold text-charcoal dark:text-darkCream mb-12">
+            Project Overview
+          </h2>
+          
+          <div class="prose prose-lg max-w-none text-charcoal/80 dark:text-darkCream/80">
+            <p class="text-xl mb-8">
+              SureThing represents my evolution from music tech to legal tech. As a co-founder, I identified a critical gap in the legal tech space where businesses and individuals struggled with documenting informal agreements.
+            </p>
+            
+            <h3 class="text-2xl font-bold text-charcoal dark:text-darkCream mb-4">The Problem</h3>
+            <p class="mb-6">
+              Most businesses and individuals struggle with documenting informal agreements - from handshake deals to partnership arrangements. Traditional legal documentation is expensive, time-consuming, and often overkill for simple agreements.
+            </p>
+            
+            <h3 class="text-2xl font-bold text-charcoal dark:text-darkCream mb-4">My Role</h3>
+            <p class="mb-6">
+              As co-founder, lead developer, and design expert, I was responsible for:
+            </p>
+            <ul class="list-disc pl-6 mb-8">
+              <li>Technical architecture and full-stack development</li>
+              <li>UI/UX design and user experience optimization</li>
+              <li>Product strategy and feature prioritization</li>
+              <li>Social media management and brand development</li>
+              <li>User research and feedback integration</li>
+            </ul>
+            
+            <h3 class="text-2xl font-bold text-charcoal dark:text-darkCream mb-4">The Solution</h3>
+            <p class="mb-6">
+              SureThing was built as a user-friendly platform that makes legal documentation accessible:
+            </p>
+            <ul class="list-disc pl-6 mb-8">
+              <li><strong>Simple Interface:</strong> Intuitive design for non-legal users</li>
+              <li><strong>Template System:</strong> Pre-built templates for common agreement types</li>
+              <li><strong>Digital Signatures:</strong> Secure, legally-binding signature process</li>
+              <li><strong>Document Management:</strong> Centralized storage and organization</li>
+              <li><strong>Mobile Optimization:</strong> Access agreements anywhere, anytime</li>
+            </ul>
+            
+            <h3 class="text-2xl font-bold text-charcoal dark:text-darkCream mb-4">Technical Implementation</h3>
+            <p class="mb-6">
+              Built with modern web technologies focusing on:
+            </p>
+            <ul class="list-disc pl-6 mb-8">
+              <li>Secure document handling and storage</li>
+              <li>Digital signature integration</li>
+              <li>User-friendly interface design</li>
+              <li>Mobile-first responsive design</li>
+              <li>Scalable architecture for growing user base</li>
+            </ul>
+            
+            <h3 class="text-2xl font-bold text-charcoal dark:text-darkCream mb-4">Key Features</h3>
+            <div class="grid md:grid-cols-2 gap-6 mb-8">
+              <div class="bg-warmBeige dark:bg-darkBeige p-6 rounded-lg">
+                <h4 class="font-bold text-charcoal dark:text-darkCream mb-2">Document Templates</h4>
+                <p class="text-charcoal/70 dark:text-darkCream/70">Pre-built templates for common agreement types</p>
+              </div>
+              <div class="bg-warmBeige dark:bg-darkBeige p-6 rounded-lg">
+                <h4 class="font-bold text-charcoal dark:text-darkCream mb-2">Digital Signatures</h4>
+                <p class="text-charcoal/70 dark:text-darkCream/70">Secure, legally-binding signature process</p>
+              </div>
+              <div class="bg-warmBeige dark:bg-darkBeige p-6 rounded-lg">
+                <h4 class="font-bold text-charcoal dark:text-darkCream mb-2">Document Management</h4>
+                <p class="text-charcoal/70 dark:text-darkCream/70">Centralized storage and organization</p>
+              </div>
+              <div class="bg-warmBeige dark:bg-darkBeige p-6 rounded-lg">
+                <h4 class="font-bold text-charcoal dark:text-darkCream mb-2">Mobile Access</h4>
+                <p class="text-charcoal/70 dark:text-darkCream/70">Access agreements anywhere, anytime</p>
+              </div>
+            </div>
+            
+            <h3 class="text-2xl font-bold text-charcoal dark:text-darkCream mb-4">Key Learnings</h3>
+            <p class="mb-6">
+              Building SureThing taught me the importance of understanding complex legal requirements while maintaining simplicity for end users. The project reinforced that successful legal tech solutions require deep understanding of both technical implementation and user needs.
+            </p>
+            <p class="mb-8">
+              As a co-founder, I learned that technical excellence must be balanced with business strategy, user research, and market validation to create truly valuable solutions.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Results Section -->
+    <section class="py-16 lg:py-24">
+      <div class="container mx-auto px-8">
+        <div class="max-w-4xl mx-auto">
+          <h2 class="text-3xl lg:text-4xl font-bold text-charcoal dark:text-darkCream mb-12 text-center">
+            Impact & Results
+          </h2>
+          
+          <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+            <div class="text-center">
+              <div class="text-4xl font-bold text-green-500 mb-2">Co-Founded</div>
+              <div class="text-charcoal dark:text-darkCream font-semibold mb-1">Legal Tech Startup</div>
+              <div class="text-charcoal/70 dark:text-darkCream/70 text-sm">From idea to execution</div>
+            </div>
+            <div class="text-center">
+              <div class="text-4xl font-bold text-blue-500 mb-2">100%</div>
+              <div class="text-charcoal dark:text-darkCream font-semibold mb-1">Secure System</div>
+              <div class="text-charcoal/70 dark:text-darkCream/70 text-sm">Document handling & signatures</div>
+            </div>
+            <div class="text-center">
+              <div class="text-4xl font-bold text-purple-500 mb-2">3</div>
+              <div class="text-charcoal dark:text-darkCream font-semibold mb-1">Key Roles</div>
+              <div class="text-charcoal/70 dark:text-darkCream/70 text-sm">Developer, Designer, Strategist</div>
+            </div>
+            <div class="text-center">
+              <div class="text-4xl font-bold text-orange-500 mb-2">∞</div>
+              <div class="text-charcoal dark:text-darkCream font-semibold mb-1">User Focus</div>
+              <div class="text-charcoal/70 dark:text-darkCream/70 text-sm">Simple interface for complex needs</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-16 lg:py-24 bg-white dark:bg-gray-800">
+      <div class="container mx-auto px-8">
+        <div class="max-w-4xl mx-auto text-center">
+          <h2 class="text-3xl lg:text-4xl font-bold text-charcoal dark:text-darkCream mb-8">
+            Need Legal Tech Solutions?
+          </h2>
+          <p class="text-xl text-charcoal/70 dark:text-darkCream/70 mb-8">
+            I understand the complexities of legal tech and can help you build solutions that balance technical excellence with user simplicity.
+          </p>
+          <div class="flex flex-col sm:flex-row gap-4 justify-center">
+            <a href="/contact" class="bg-green-500 hover:bg-green-600 text-white px-8 py-4 rounded-lg font-semibold transition-colors">
+              Discuss Your Project
+            </a>
+            <a href="/work" class="border-2 border-green-500 text-green-500 hover:bg-green-500 hover:text-white px-8 py-4 rounded-lg font-semibold transition-colors">
+              View More Work
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</Layout>

@@ -1,0 +1,95 @@
+---
+// Brands section component - showcase client brands and icons
+import { BREAKPOINTS } from '../../types/breakpoints';
+---
+
+<section id="brands" class="min-h-screen relative z-30" style="background-color: #272727;">
+  <div class="w-full h-full relative px-6 sm:px-12 lg:px-24 py-12 lg:py-24">
+    <!-- Header - Responsive -->
+    <div class="mb-12 lg:mb-16">
+      <h2 class="text-white font-bold mb-6 text-4xl sm:text-5xl lg:text-6xl xl:text-7xl">Brands</h2>
+      <p class="text-white leading-relaxed w-full text-lg sm:text-xl lg:text-2xl max-w-4xl">
+        Trusted by businesses across New Zealand to deliver exceptional digital experiences that drive growth and engagement.
+      </p>
+    </div>
+    
+    <!-- Brands Grid - Responsive -->
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-4 lg:gap-6">
+      <!-- Brand items with responsive sizing -->
+      <div class="flex items-center justify-center p-4 sm:p-6 bg-gray-800 hover:bg-gray-700 transition-colors duration-300 rounded-lg">
+        <div class="w-8 h-8 sm:w-10 sm:h-10 bg-white flex items-center justify-center rounded">
+          <span class="text-black font-bold text-sm sm:text-base">A</span>
+        </div>
+      </div>
+      <div class="flex items-center justify-center p-4 sm:p-6 bg-gray-800 hover:bg-gray-700 transition-colors duration-300 rounded-lg">
+        <div class="w-8 h-8 sm:w-10 sm:h-10 bg-white flex items-center justify-center rounded">
+          <span class="text-black font-bold text-sm sm:text-base">B</span>
+        </div>
+      </div>
+      <div class="flex items-center justify-center p-4 sm:p-6 bg-gray-800 hover:bg-gray-700 transition-colors duration-300 rounded-lg">
+        <div class="w-8 h-8 sm:w-10 sm:h-10 bg-white flex items-center justify-center rounded">
+          <span class="text-black font-bold text-sm sm:text-base">C</span>
+        </div>
+      </div>
+      <div class="flex items-center justify-center p-4 sm:p-6 bg-gray-800 hover:bg-gray-700 transition-colors duration-300 rounded-lg">
+        <div class="w-8 h-8 sm:w-10 sm:h-10 bg-white flex items-center justify-center rounded">
+          <span class="text-black font-bold text-sm sm:text-base">D</span>
+        </div>
+      </div>
+      <div class="flex items-center justify-center p-4 sm:p-6 bg-gray-800 hover:bg-gray-700 transition-colors duration-300 rounded-lg">
+        <div class="w-8 h-8 sm:w-10 sm:h-10 bg-white flex items-center justify-center rounded">
+          <span class="text-black font-bold text-sm sm:text-base">E</span>
+        </div>
+      </div>
+      <div class="flex items-center justify-center p-4 sm:p-6 bg-gray-800 hover:bg-gray-700 transition-colors duration-300 rounded-lg">
+        <div class="w-8 h-8 sm:w-10 sm:h-10 bg-white flex items-center justify-center rounded">
+          <span class="text-black font-bold text-sm sm:text-base">F</span>
+        </div>
+      </div>
+      <div class="flex items-center justify-center p-4 sm:p-6 bg-gray-800 hover:bg-gray-700 transition-colors duration-300 rounded-lg">
+        <div class="w-8 h-8 sm:w-10 sm:h-10 bg-white flex items-center justify-center rounded">
+          <span class="text-black font-bold text-sm sm:text-base">G</span>
+        </div>
+      </div>
+      <div class="flex items-center justify-center p-4 sm:p-6 bg-gray-800 hover:bg-gray-700 transition-colors duration-300 rounded-lg">
+        <div class="w-8 h-8 sm:w-10 sm:h-10 bg-white flex items-center justify-center rounded">
+          <span class="text-black font-bold text-sm sm:text-base">H</span>
+        </div>
+      </div>
+      <div class="flex items-center justify-center p-4 sm:p-6 bg-gray-800 hover:bg-gray-700 transition-colors duration-300 rounded-lg">
+        <div class="w-8 h-8 sm:w-10 sm:h-10 bg-white flex items-center justify-center rounded">
+          <span class="text-black font-bold text-sm sm:text-base">I</span>
+        </div>
+      </div>
+      <div class="flex items-center justify-center p-4 sm:p-6 bg-gray-800 hover:bg-gray-700 transition-colors duration-300 rounded-lg">
+        <div class="w-8 h-8 sm:w-10 sm:h-10 bg-white flex items-center justify-center rounded">
+          <span class="text-black font-bold text-sm sm:text-base">J</span>
+        </div>
+      </div>
+      <div class="flex items-center justify-center p-4 sm:p-6 bg-gray-800 hover:bg-gray-700 transition-colors duration-300 rounded-lg">
+        <div class="w-8 h-8 sm:w-10 sm:h-10 bg-white flex items-center justify-center rounded">
+          <span class="text-black font-bold text-sm sm:text-base">K</span>
+        </div>
+      </div>
+      <div class="flex items-center justify-center p-4 sm:p-6 bg-gray-800 hover:bg-gray-700 transition-colors duration-300 rounded-lg">
+        <div class="w-8 h-8 sm:w-10 sm:h-10 bg-white flex items-center justify-center rounded">
+          <span class="text-black font-bold text-sm sm:text-base">L</span>
+        </div>
+      </div>
+    </div>
+    
+    <!-- CTA Section -->
+    <div class="mt-16 text-center">
+      <h3 class="text-2xl sm:text-3xl font-semibold text-white mb-4">Ready to Join Them?</h3>
+      <p class="text-gray-300 mb-6 max-w-2xl mx-auto text-lg">
+        Let's discuss how I can help your business achieve similar results with a custom web solution.
+      </p>
+      <a 
+        href="/contact" 
+        class="inline-block bg-warmBrown text-white px-8 py-3 rounded-lg hover:bg-cognac transition-colors font-medium"
+      >
+        Start Your Project
+      </a>
+    </div>
+  </div>
+</section>

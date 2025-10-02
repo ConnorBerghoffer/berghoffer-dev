@@ -1,0 +1,256 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { getProjectBySlug } from '../../data/content';
+
+const project = getProjectBySlug('connekt-nz');
+---
+
+<Layout 
+  title={`${project?.title} - Innovation Case Study | Connor Berghoffer`}
+  description={`Explore the cutting-edge NFC/RFID integration work for ${project?.title}, including social media innovation, hardware integration, and emerging technology development.`}
+>
+  <main class="min-h-screen bg-warmBeige dark:bg-darkBeige">
+    <!-- Hero Section -->
+    <section class="relative py-16 lg:py-24">
+      <div class="container mx-auto px-8">
+        <div class="max-w-4xl mx-auto">
+          <div class="mb-8">
+            <a href="/work" class="text-blue-500 hover:text-blue-600 transition-colors">
+              ← Back to Work
+            </a>
+          </div>
+          
+          <h1 class="text-4xl lg:text-6xl font-bold text-charcoal dark:text-darkCream mb-6">
+            {project?.title} - Innovation Deep Dive
+          </h1>
+          
+          <p class="text-xl lg:text-2xl text-charcoal/70 dark:text-darkCream/70 mb-8">
+            {project?.longDescription}
+          </p>
+          
+          <div class="flex flex-wrap gap-4 mb-8">
+            {project?.technologies.map((tech) => (
+              <span class="bg-purple-100 dark:bg-purple-900 text-purple-800 dark:text-purple-200 px-3 py-1 rounded-full text-sm">
+                {tech}
+              </span>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Innovation Challenge -->
+    <section class="py-16 lg:py-24 bg-white dark:bg-gray-800">
+      <div class="container mx-auto px-8">
+        <div class="max-w-4xl mx-auto">
+          <h2 class="text-3xl lg:text-4xl font-bold text-charcoal dark:text-darkCream mb-12">
+            The Innovation Challenge
+          </h2>
+          
+          <div class="prose prose-lg max-w-none text-charcoal/80 dark:text-darkCream/80">
+            <p class="text-xl mb-8">
+              At Connekt NZ, I was tasked with developing a social media app that utilized NFC/RFID technology for information sharing. This was a cutting-edge approach to social networking that required innovative thinking about how people could share information in the physical world.
+            </p>
+            
+            <div class="bg-purple-50 dark:bg-purple-900/20 border-l-4 border-purple-500 p-6 mb-8">
+              <h3 class="text-xl font-bold text-purple-800 dark:text-purple-200 mb-4">The Innovation</h3>
+              <ul class="list-disc pl-6 text-purple-700 dark:text-purple-300">
+                <li>NFC/RFID integration for instant information sharing</li>
+                <li>Social networking features with physical world integration</li>
+                <li>Innovative contact management and sharing</li>
+                <li>Mobile optimization for seamless experience</li>
+                <li>Security considerations for physical sharing scenarios</li>
+              </ul>
+            </div>
+            
+            <h3 class="text-2xl font-bold text-charcoal dark:text-darkCream mb-4">My Development Role</h3>
+            <p class="mb-6">
+              As the app developer, I was responsible for:
+            </p>
+            <ul class="list-disc pl-6 mb-8">
+              <li><strong>Java Development:</strong> Native Android app development</li>
+              <li><strong>NFC Implementation:</strong> Integrating NFC/RFID reading and writing capabilities</li>
+              <li><strong>Social Features:</strong> Building networking and sharing functionality</li>
+              <li><strong>User Interface:</strong> Creating intuitive design for new technology</li>
+              <li><strong>Data Management:</strong> Handling contact and social data efficiently</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Technical Innovation -->
+    <section class="py-16 lg:py-24">
+      <div class="container mx-auto px-8">
+        <div class="max-w-4xl mx-auto">
+          <h2 class="text-3xl lg:text-4xl font-bold text-charcoal dark:text-darkCream mb-12">
+            Technical Innovation
+          </h2>
+          
+          <div class="grid md:grid-cols-2 gap-8 mb-12">
+            <div class="bg-warmBeige dark:bg-darkBeige p-8 rounded-lg">
+              <h3 class="text-xl font-bold text-charcoal dark:text-darkCream mb-4">📱 NFC/RFID Integration</h3>
+              <p class="text-charcoal/70 dark:text-darkCream/70">
+                Near-field communication for instant information sharing, enabling physical world social networking.
+              </p>
+            </div>
+            <div class="bg-warmBeige dark:bg-darkBeige p-8 rounded-lg">
+              <h3 class="text-xl font-bold text-charcoal dark:text-darkCream mb-4">🔗 Social Networking</h3>
+              <p class="text-charcoal/70 dark:text-darkCream/70">
+                Traditional social media functionality with physical world integration for innovative contact sharing.
+              </p>
+            </div>
+            <div class="bg-warmBeige dark:bg-darkBeige p-8 rounded-lg">
+              <h3 class="text-xl font-bold text-charcoal dark:text-darkCream mb-4">🔒 Security Focus</h3>
+              <p class="text-charcoal/70 dark:text-darkCream/70">
+                Protecting user data in physical sharing scenarios with secure information transfer protocols.
+              </p>
+            </div>
+            <div class="bg-warmBeige dark:bg-darkBeige p-8 rounded-lg">
+              <h3 class="text-xl font-bold text-charcoal dark:text-darkCream mb-4">⚡ Performance</h3>
+              <p class="text-charcoal/70 dark:text-darkCream/70">
+                Fast and reliable NFC communication with efficient data processing for mobile devices.
+              </p>
+            </div>
+          </div>
+          
+          <div class="bg-blue-50 dark:bg-blue-900/20 border-l-4 border-blue-500 p-6">
+            <h3 class="text-xl font-bold text-blue-800 dark:text-blue-200 mb-4">Technical Challenges Solved</h3>
+            <ul class="list-disc pl-6 text-blue-700 dark:text-blue-300">
+              <li>Hardware compatibility across different devices with varying NFC capabilities</li>
+              <li>Efficient data transfer through physical contact</li>
+              <li>User experience design for new technology adoption</li>
+              <li>Security implementation for sensitive information sharing</li>
+              <li>Performance optimization for real-time NFC communication</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Innovation Impact -->
+    <section class="py-16 lg:py-24 bg-white dark:bg-gray-800">
+      <div class="container mx-auto px-8">
+        <div class="max-w-4xl mx-auto">
+          <h2 class="text-3xl lg:text-4xl font-bold text-charcoal dark:text-darkCream mb-12 text-center">
+            Innovation Impact
+          </h2>
+          
+          <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+            <div class="text-center">
+              <div class="text-4xl font-bold text-purple-500 mb-2">🚀</div>
+              <div class="text-charcoal dark:text-darkCream font-semibold mb-1">Cutting-Edge</div>
+              <div class="text-charcoal/70 dark:text-darkCream/70 text-sm">NFC/RFID technology</div>
+            </div>
+            <div class="text-center">
+              <div class="text-4xl font-bold text-blue-500 mb-2">💡</div>
+              <div class="text-charcoal dark:text-darkCream font-semibold mb-1">Innovation</div>
+              <div class="text-charcoal/70 dark:text-darkCream/70 text-sm">Physical world integration</div>
+            </div>
+            <div class="text-center">
+              <div class="text-4xl font-bold text-green-500 mb-2">🔧</div>
+              <div class="text-charcoal dark:text-darkCream font-semibold mb-1">Problem-Solving</div>
+              <div class="text-charcoal/70 dark:text-darkCream/70 text-sm">Complex hardware integration</div>
+            </div>
+            <div class="text-center">
+              <div class="text-4xl font-bold text-orange-500 mb-2">📚</div>
+              <div class="text-charcoal dark:text-darkCream font-semibold mb-1">Learning</div>
+              <div class="text-charcoal/70 dark:text-darkCream/70 text-sm">Emerging technologies</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Key Learnings -->
+    <section class="py-16 lg:py-24">
+      <div class="container mx-auto px-8">
+        <div class="max-w-4xl mx-auto">
+          <h2 class="text-3xl lg:text-4xl font-bold text-charcoal dark:text-darkCream mb-12">
+            Key Learnings
+          </h2>
+          
+          <div class="space-y-8">
+            <div class="flex items-start gap-6">
+              <div class="flex-shrink-0 w-12 h-12 bg-purple-500 rounded-full flex items-center justify-center">
+                <span class="text-white font-bold">1</span>
+              </div>
+              <div>
+                <h3 class="text-xl font-bold text-charcoal dark:text-darkCream mb-2">
+                  Emerging Technologies
+                </h3>
+                <p class="text-charcoal/70 dark:text-darkCream/70">
+                  Working with cutting-edge tech requires patience and persistence. The technology might be ready, but user adoption takes time.
+                </p>
+              </div>
+            </div>
+            
+            <div class="flex items-start gap-6">
+              <div class="flex-shrink-0 w-12 h-12 bg-blue-500 rounded-full flex items-center justify-center">
+                <span class="text-white font-bold">2</span>
+              </div>
+              <div>
+                <h3 class="text-xl font-bold text-charcoal dark:text-darkCream mb-2">
+                  User Adoption
+                </h3>
+                <p class="text-charcoal/70 dark:text-darkCream/70">
+                  New technologies need clear value propositions. Even the most innovative solution won't succeed if users don't understand the benefit.
+                </p>
+              </div>
+            </div>
+            
+            <div class="flex items-start gap-6">
+              <div class="flex-shrink-0 w-12 h-12 bg-green-500 rounded-full flex items-center justify-center">
+                <span class="text-white font-bold">3</span>
+              </div>
+              <div>
+                <h3 class="text-xl font-bold text-charcoal dark:text-darkCream mb-2">
+                  Technical Complexity
+                </h3>
+                <p class="text-charcoal/70 dark:text-darkCream/70">
+                  Hardware integration adds significant complexity to software development. You need to understand both the hardware and software sides.
+                </p>
+              </div>
+            </div>
+            
+            <div class="flex items-start gap-6">
+              <div class="flex-shrink-0 w-12 h-12 bg-orange-500 rounded-full flex items-center justify-center">
+                <span class="text-white font-bold">4</span>
+              </div>
+              <div>
+                <h3 class="text-xl font-bold text-charcoal dark:text-darkCream mb-2">
+                  Market Timing
+                </h3>
+                <p class="text-charcoal/70 dark:text-darkCream/70">
+                  Sometimes great technology needs the right market conditions. Innovation alone isn't enough - timing matters too.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-16 lg:py-24 bg-white dark:bg-gray-800">
+      <div class="container mx-auto px-8">
+        <div class="max-w-4xl mx-auto text-center">
+          <h2 class="text-3xl lg:text-4xl font-bold text-charcoal dark:text-darkCream mb-8">
+            Ready to Innovate?
+          </h2>
+          <p class="text-xl text-charcoal/70 dark:text-darkCream/70 mb-8">
+            I specialize in emerging technologies and innovative solutions. Let's explore what's possible with cutting-edge tech.
+          </p>
+          <div class="flex flex-col sm:flex-row gap-4 justify-center">
+            <a href="/contact" class="bg-purple-500 hover:bg-purple-600 text-white px-8 py-4 rounded-lg font-semibold transition-colors">
+              Start Your Innovation
+            </a>
+            <a href="/work" class="border-2 border-purple-500 text-purple-500 hover:bg-purple-500 hover:text-white px-8 py-4 rounded-lg font-semibold transition-colors">
+              View More Work
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</Layout>

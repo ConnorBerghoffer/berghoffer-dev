@@ -1,0 +1,255 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { getProjectBySlug } from '../../data/content';
+
+const project = getProjectBySlug('moto-hub');
+---
+
+<Layout 
+  title={`${project?.title} - Detailed Case Study | Connor Berghoffer`}
+  description={`Deep dive into the technical challenges and solutions for ${project?.title}, including Bluetooth OBD integration, hardware communication, and mobile app development.`}
+>
+  <main class="min-h-screen bg-warmBeige dark:bg-darkBeige">
+    <!-- Hero Section -->
+    <section class="relative py-16 lg:py-24">
+      <div class="container mx-auto px-8">
+        <div class="max-w-4xl mx-auto">
+          <div class="mb-8">
+            <a href="/work" class="text-blue-500 hover:text-blue-600 transition-colors">
+              ← Back to Work
+            </a>
+          </div>
+          
+          <h1 class="text-4xl lg:text-6xl font-bold text-charcoal dark:text-darkCream mb-6">
+            {project?.title} - Technical Deep Dive
+          </h1>
+          
+          <p class="text-xl lg:text-2xl text-charcoal/70 dark:text-darkCream/70 mb-8">
+            {project?.longDescription}
+          </p>
+          
+          <div class="flex flex-wrap gap-4 mb-8">
+            {project?.technologies.map((tech) => (
+              <span class="bg-orange-100 dark:bg-orange-900 text-orange-800 dark:text-orange-200 px-3 py-1 rounded-full text-sm">
+                {tech}
+              </span>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Technical Challenge -->
+    <section class="py-16 lg:py-24 bg-white dark:bg-gray-800">
+      <div class="container mx-auto px-8">
+        <div class="max-w-4xl mx-auto">
+          <h2 class="text-3xl lg:text-4xl font-bold text-charcoal dark:text-darkCream mb-12">
+            The Technical Challenge
+          </h2>
+          
+          <div class="prose prose-lg max-w-none text-charcoal/80 dark:text-darkCream/80">
+            <p class="text-xl mb-8">
+              Working as a software developer at MotoHub, I was tasked with building a mobile application that could connect phones to cars via Bluetooth for diagnostics. The automotive industry had a significant problem: there was virtually no existing documentation for Bluetooth On-Board Diagnostics (OBD) integration.
+            </p>
+            
+            <div class="bg-red-50 dark:bg-red-900/20 border-l-4 border-red-500 p-6 mb-8">
+              <h3 class="text-xl font-bold text-red-800 dark:text-red-200 mb-4">The Problem</h3>
+              <ul class="list-disc pl-6 text-red-700 dark:text-red-300">
+                <li>No existing documentation for Bluetooth OBD integration</li>
+                <li>Complex protocols for car-to-phone data transfer</li>
+                <li>Different car models with varying Bluetooth implementations</li>
+                <li>Real-time data processing requirements</li>
+                <li>User interface design for complex automotive data</li>
+              </ul>
+            </div>
+            
+            <h3 class="text-2xl font-bold text-charcoal dark:text-darkCream mb-4">My Approach</h3>
+            <p class="mb-6">
+              I took a systematic approach to solve these challenges:
+            </p>
+            <ul class="list-disc pl-6 mb-8">
+              <li><strong>Reverse Engineering:</strong> Analyzed existing automotive systems to understand protocols</li>
+              <li><strong>Prototype Development:</strong> Built multiple iterations to test different approaches</li>
+              <li><strong>Hardware Testing:</strong> Tested with various car models and Bluetooth configurations</li>
+              <li><strong>User Research:</strong> Interviewed mechanics and car owners to understand needs</li>
+              <li><strong>Documentation Creation:</strong> Created comprehensive documentation for future developers</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Technical Implementation -->
+    <section class="py-16 lg:py-24">
+      <div class="container mx-auto px-8">
+        <div class="max-w-4xl mx-auto">
+          <h2 class="text-3xl lg:text-4xl font-bold text-charcoal dark:text-darkCream mb-12">
+            Technical Implementation
+          </h2>
+          
+          <div class="grid md:grid-cols-2 gap-8 mb-12">
+            <div class="bg-warmBeige dark:bg-darkBeige p-8 rounded-lg">
+              <h3 class="text-xl font-bold text-charcoal dark:text-darkCream mb-4">🔌 Bluetooth Integration</h3>
+              <p class="text-charcoal/70 dark:text-darkCream/70">
+                Custom protocols for car communication, handling different Bluetooth implementations across car models.
+              </p>
+            </div>
+            <div class="bg-warmBeige dark:bg-darkBeige p-8 rounded-lg">
+              <h3 class="text-xl font-bold text-charcoal dark:text-darkCream mb-4">📊 Data Processing</h3>
+              <p class="text-charcoal/70 dark:text-darkCream/70">
+                Real-time analysis of diagnostic information with efficient data processing for mobile devices.
+              </p>
+            </div>
+            <div class="bg-warmBeige dark:bg-darkBeige p-8 rounded-lg">
+              <h3 class="text-xl font-bold text-charcoal dark:text-darkCream mb-4">🎨 User Interface</h3>
+              <p class="text-charcoal/70 dark:text-darkCream/70">
+                Intuitive design for complex automotive data, making technical information accessible to everyday users.
+              </p>
+            </div>
+            <div class="bg-warmBeige dark:bg-darkBeige p-8 rounded-lg">
+              <h3 class="text-xl font-bold text-charcoal dark:text-darkCream mb-4">⚡ Performance</h3>
+              <p class="text-charcoal/70 dark:text-darkCream/70">
+                Efficient data processing for mobile devices with robust error management for hardware communication.
+              </p>
+            </div>
+          </div>
+          
+          <div class="bg-blue-50 dark:bg-blue-900/20 border-l-4 border-blue-500 p-6">
+            <h3 class="text-xl font-bold text-blue-800 dark:text-blue-200 mb-4">Key Technical Achievements</h3>
+            <ul class="list-disc pl-6 text-blue-700 dark:text-blue-300">
+              <li>Successfully connected phones to cars via Bluetooth for diagnostics</li>
+              <li>Created documentation that didn't exist before</li>
+              <li>Developed user-friendly interface for complex automotive data</li>
+              <li>Established foundation for future automotive diagnostic tools</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Results & Impact -->
+    <section class="py-16 lg:py-24 bg-white dark:bg-gray-800">
+      <div class="container mx-auto px-8">
+        <div class="max-w-4xl mx-auto">
+          <h2 class="text-3xl lg:text-4xl font-bold text-charcoal dark:text-darkCream mb-12 text-center">
+            Results & Impact
+          </h2>
+          
+          <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+            <div class="text-center">
+              <div class="text-4xl font-bold text-orange-500 mb-2">100%</div>
+              <div class="text-charcoal dark:text-darkCream font-semibold mb-1">Bluetooth Success</div>
+              <div class="text-charcoal/70 dark:text-darkCream/70 text-sm">Phone-to-car connection</div>
+            </div>
+            <div class="text-center">
+              <div class="text-4xl font-bold text-blue-500 mb-2">0</div>
+              <div class="text-charcoal dark:text-darkCream font-semibold mb-1">Existing Docs</div>
+              <div class="text-charcoal/70 dark:text-darkCream/70 text-sm">Before this project</div>
+            </div>
+            <div class="text-center">
+              <div class="text-4xl font-bold text-green-500 mb-2">∞</div>
+              <div class="text-charcoal dark:text-darkCream font-semibold mb-1">Documentation</div>
+              <div class="text-charcoal/70 dark:text-darkCream/70 text-sm">Created for future devs</div>
+            </div>
+            <div class="text-center">
+              <div class="text-4xl font-bold text-purple-500 mb-2">5+</div>
+              <div class="text-charcoal dark:text-darkCream font-semibold mb-1">Car Models</div>
+              <div class="text-charcoal/70 dark:text-darkCream/70 text-sm">Tested successfully</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Key Learnings -->
+    <section class="py-16 lg:py-24">
+      <div class="container mx-auto px-8">
+        <div class="max-w-4xl mx-auto">
+          <h2 class="text-3xl lg:text-4xl font-bold text-charcoal dark:text-darkCream mb-12">
+            Key Learnings
+          </h2>
+          
+          <div class="space-y-8">
+            <div class="flex items-start gap-6">
+              <div class="flex-shrink-0 w-12 h-12 bg-yellow-500 rounded-full flex items-center justify-center">
+                <span class="text-white font-bold">1</span>
+              </div>
+              <div>
+                <h3 class="text-xl font-bold text-charcoal dark:text-darkCream mb-2">
+                  Documentation Matters
+                </h3>
+                <p class="text-charcoal/70 dark:text-darkCream/70">
+                  I shared the project on GitHub because there was no existing documentation. This experience taught me the importance of creating resources for future developers.
+                </p>
+              </div>
+            </div>
+            
+            <div class="flex items-start gap-6">
+              <div class="flex-shrink-0 w-12 h-12 bg-blue-500 rounded-full flex items-center justify-center">
+                <span class="text-white font-bold">2</span>
+              </div>
+              <div>
+                <h3 class="text-xl font-bold text-charcoal dark:text-darkCream mb-2">
+                  Hardware Integration is Complex
+                </h3>
+                <p class="text-charcoal/70 dark:text-darkCream/70">
+                  Mobile-to-hardware communication requires deep technical understanding and patience. It's not just about software - you need to understand the hardware too.
+                </p>
+              </div>
+            </div>
+            
+            <div class="flex items-start gap-6">
+              <div class="flex-shrink-0 w-12 h-12 bg-green-500 rounded-full flex items-center justify-center">
+                <span class="text-white font-bold">3</span>
+              </div>
+              <div>
+                <h3 class="text-xl font-bold text-charcoal dark:text-darkCream mb-2">
+                  User Experience is Critical
+                </h3>
+                <p class="text-charcoal/70 dark:text-darkCream/70">
+                  Complex technical systems need simple user interfaces. The best technical solution is useless if users can't understand it.
+                </p>
+              </div>
+            </div>
+            
+            <div class="flex items-start gap-6">
+              <div class="flex-shrink-0 w-12 h-12 bg-purple-500 rounded-full flex items-center justify-center">
+                <span class="text-white font-bold">4</span>
+              </div>
+              <div>
+                <h3 class="text-xl font-bold text-charcoal dark:text-darkCream mb-2">
+                  Problem-Solving Skills
+                </h3>
+                <p class="text-charcoal/70 dark:text-darkCream/70">
+                  Sometimes you have to figure things out from scratch. The best solutions often come from tackling problems that others avoid.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-16 lg:py-24 bg-white dark:bg-gray-800">
+      <div class="container mx-auto px-8">
+        <div class="max-w-4xl mx-auto text-center">
+          <h2 class="text-3xl lg:text-4xl font-bold text-charcoal dark:text-darkCream mb-8">
+            Need Complex Technical Solutions?
+          </h2>
+          <p class="text-xl text-charcoal/70 dark:text-darkCream/70 mb-8">
+            I specialize in solving technical challenges that others avoid. Let's discuss your complex project requirements.
+          </p>
+          <div class="flex flex-col sm:flex-row gap-4 justify-center">
+            <a href="/contact" class="bg-orange-500 hover:bg-orange-600 text-white px-8 py-4 rounded-lg font-semibold transition-colors">
+              Discuss Your Project
+            </a>
+            <a href="/work" class="border-2 border-orange-500 text-orange-500 hover:bg-orange-500 hover:text-white px-8 py-4 rounded-lg font-semibold transition-colors">
+              View More Work
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</Layout>

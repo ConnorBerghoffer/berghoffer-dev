@@ -1,0 +1,143 @@
+---
+import { getTopSkills, getSkillsByCategory } from '../../data/content';
+
+const topSkills = getTopSkills(6);
+const frontendSkills = getSkillsByCategory('frontend');
+const backendSkills = getSkillsByCategory('backend');
+const businessSkills = getSkillsByCategory('business');
+const hardwareSkills = getSkillsByCategory('hardware');
+---
+
+<section class="py-16 lg:py-24 bg-white dark:bg-gray-800">
+  <div class="container mx-auto px-8">
+    <div class="max-w-6xl mx-auto">
+      <!-- Header -->
+      <div class="text-center mb-16">
+        <h2 class="text-3xl lg:text-4xl font-bold text-charcoal dark:text-darkCream mb-6">
+          Technical Expertise
+        </h2>
+        <p class="text-xl text-charcoal/70 dark:text-darkCream/70 max-w-3xl mx-auto">
+          From full-stack development to hardware integration, I bring deep technical expertise 
+          across multiple domains. Here's what I can build for you.
+        </p>
+      </div>
+
+      <!-- Top Skills Grid -->
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
+        {topSkills.map((skill) => (
+          <div class="bg-warmBeige dark:bg-darkBeige p-6 rounded-lg hover:shadow-lg transition-shadow">
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="text-lg font-bold text-charcoal dark:text-darkCream">
+                {skill.name}
+              </h3>
+              <div class="flex items-center gap-1">
+                {Array.from({ length: 5 }, (_, i) => (
+                  <div 
+                    class={`w-3 h-3 rounded-full ${
+                      i < skill.proficiency 
+                        ? 'bg-orange-500' 
+                        : 'bg-gray-300 dark:bg-gray-600'
+                    }`}
+                  />
+                ))}
+              </div>
+            </div>
+            <p class="text-sm text-charcoal/70 dark:text-darkCream/70 mb-3">
+              {skill.description}
+            </p>
+            <div class="flex items-center justify-between text-sm">
+              <span class="text-charcoal/60 dark:text-darkCream/60">
+                {skill.yearsExperience} years
+              </span>
+              <span class="text-orange-500 font-semibold">
+                {skill.proficiency}/5
+              </span>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <!-- Skills by Category -->
+      <div class="grid lg:grid-cols-2 gap-12">
+        <!-- Frontend & Backend -->
+        <div>
+          <h3 class="text-2xl font-bold text-charcoal dark:text-darkCream mb-6">
+            Development Stack
+          </h3>
+          <div class="space-y-4">
+            <div>
+              <h4 class="text-lg font-semibold text-charcoal dark:text-darkCream mb-3">
+                Frontend
+              </h4>
+              <div class="flex flex-wrap gap-2">
+                {frontendSkills.map((skill) => (
+                  <span class="bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 px-3 py-1 rounded-full text-sm">
+                    {skill.name}
+                  </span>
+                ))}
+              </div>
+            </div>
+            <div>
+              <h4 class="text-lg font-semibold text-charcoal dark:text-darkCream mb-3">
+                Backend
+              </h4>
+              <div class="flex flex-wrap gap-2">
+                {backendSkills.map((skill) => (
+                  <span class="bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-200 px-3 py-1 rounded-full text-sm">
+                    {skill.name}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Business & Hardware -->
+        <div>
+          <h3 class="text-2xl font-bold text-charcoal dark:text-darkCream mb-6">
+            Specialized Expertise
+          </h3>
+          <div class="space-y-4">
+            <div>
+              <h4 class="text-lg font-semibold text-charcoal dark:text-darkCream mb-3">
+                Business & Strategy
+              </h4>
+              <div class="flex flex-wrap gap-2">
+                {businessSkills.map((skill) => (
+                  <span class="bg-purple-100 dark:bg-purple-900 text-purple-800 dark:text-purple-200 px-3 py-1 rounded-full text-sm">
+                    {skill.name}
+                  </span>
+                ))}
+              </div>
+            </div>
+            <div>
+              <h4 class="text-lg font-semibold text-charcoal dark:text-darkCream mb-3">
+                Hardware Integration
+              </h4>
+              <div class="flex flex-wrap gap-2">
+                {hardwareSkills.map((skill) => (
+                  <span class="bg-orange-100 dark:bg-orange-900 text-orange-800 dark:text-orange-200 px-3 py-1 rounded-full text-sm">
+                    {skill.name}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CTA -->
+      <div class="text-center mt-16">
+        <p class="text-lg text-charcoal/70 dark:text-darkCream/70 mb-6">
+          Need expertise in any of these areas? Let's discuss your technical requirements.
+        </p>
+        <a 
+          href="/contact" 
+          class="inline-block bg-orange-500 hover:bg-orange-600 text-white px-8 py-4 rounded-lg font-semibold transition-colors"
+        >
+          Discuss Your Project
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

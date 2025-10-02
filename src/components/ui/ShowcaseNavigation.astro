@@ -1,0 +1,30 @@
+---
+export interface Props {
+  categories: Array<{
+    id: string;
+    label: string;
+    active?: boolean;
+  }>;
+}
+
+const { categories } = Astro.props;
+---
+
+<nav class="space-y-2">
+  {categories.map((category) => (
+    <button 
+      class={`showcase-nav-item text-lg font-medium hover:text-white transition-colors duration-300 block ${
+        category.active ? 'active text-white' : 'text-gray-400 hover:text-gray-300'
+      }`}
+      data-category={category.id}
+    >
+      {category.label}
+    </button>
+  ))}
+</nav>
+
+<style>
+  .showcase-nav-item.active {
+    @apply text-white;
+  }
+</style>

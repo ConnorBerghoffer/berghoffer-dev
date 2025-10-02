@@ -1,0 +1,122 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { getProjectBySlug, workProjects } from '../../data/content';
+
+export async function getStaticPaths() {
+  return workProjects.map((project) => ({
+    params: { slug: project.slug },
+    props: { project },
+  }));
+}
+
+const { project } = Astro.props;
+
+if (!project) {
+  return Astro.redirect('/404');
+}
+---
+
+<Layout 
+  title={`${project.title} - Work`}
+  description={project.longDescription}
+  image={project.images.thumbnail}
+>
+  <main class="ml-12 min-h-screen bg-warmBeige dark:bg-darkBeige">
+    <div class="container mx-auto px-8 py-16">
+      <!-- Project Header -->
+      <div class="mb-12">
+        <div class="flex items-center gap-2 mb-4">
+          <span class="inline-block bg-warmBrown text-white text-sm px-3 py-1 rounded">
+            {project.category.toUpperCase()}
+          </span>
+          <span class="text-charcoal/70 dark:text-darkCream/70">{project.year}</span>
+        </div>
+        
+        <h1 class="text-5xl font-bold text-charcoal dark:text-darkCream mb-6">
+          {project.title}
+        </h1>
+        
+        <p class="text-xl text-charcoal/80 dark:text-darkCream/80 mb-8 max-w-3xl">
+          {project.longDescription}
+        </p>
+        
+        {project.client && (
+          <p class="text-lg text-charcoal/70 dark:text-darkCream/70 mb-8">
+            <strong>Client:</strong> {project.client}
+          </p>
+        )}
+      </div>
+
+      <!-- Project Image -->
+      <div class="mb-12">
+        <img 
+          src={project.images.thumbnail} 
+          alt={project.title}
+          class="w-full h-96 object-cover rounded-lg shadow-lg"
+        />
+      </div>
+
+      <!-- Project Details -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-12">
+        <!-- Technologies -->
+        <div>
+          <h3 class="text-2xl font-semibold text-charcoal dark:text-darkCream mb-6">
+            Technologies Used
+          </h3>
+          <div class="flex flex-wrap gap-2">
+            {project.technologies.map((tech) => (
+              <span class="bg-warmBrown/10 text-warmBrown px-3 py-2 rounded-lg text-sm font-medium">
+                {tech}
+              </span>
+            ))}
+          </div>
+        </div>
+
+        <!-- Results -->
+        <div>
+          <h3 class="text-2xl font-semibold text-charcoal dark:text-darkCream mb-6">
+            Key Results
+          </h3>
+          <ul class="space-y-3">
+            {project.results.map((result) => (
+              <li class="flex items-start gap-3">
+                <span class="text-warmBrown text-xl">✓</span>
+                <span class="text-charcoal/80 dark:text-darkCream/80">{result}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <!-- Project Links -->
+      <div class="flex gap-4">
+        {project.liveUrl && (
+          <a 
+            href={project.liveUrl} 
+            target="_blank" 
+            rel="noopener noreferrer"
+            class="bg-warmBrown text-white px-6 py-3 rounded-lg hover:bg-cognac transition-colors font-medium"
+          >
+            View Live Site
+          </a>
+        )}
+        {project.githubUrl && (
+          <a 
+            href={project.githubUrl} 
+            target="_blank" 
+            rel="noopener noreferrer"
+            class="bg-gray-800 text-white px-6 py-3 rounded-lg hover:bg-gray-900 transition-colors font-medium"
+          >
+            View on GitHub
+          </a>
+        )}
+        <a 
+          href="/projects" 
+          class="border border-warmBrown text-warmBrown px-6 py-3 rounded-lg hover:bg-warmBrown hover:text-white transition-colors font-medium"
+        >
+          Back to Projects
+        </a>
+      </div>
+    </div>
+  </main>
+</Layout>

@@ -1,0 +1,176 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { BREAKPOINTS } from '../types/breakpoints';
+
+// Digital products and services
+const products = [
+  {
+    id: 'ui-component-library',
+    title: 'UI Component Library',
+    description: 'Complete React component library with 50+ pre-built components for modern web applications.',
+    price: 0,
+    currency: 'NZD',
+    category: 'Development',
+    features: ['50+ Components', 'TypeScript Support', 'Responsive Design', 'Documentation'],
+    image: '/images/products/ui-components.jpg',
+    popular: true
+  },
+  {
+    id: 'figma-templates',
+    title: 'Figma Design Templates',
+    description: 'Professional Figma templates for business websites, including wireframes and design systems.',
+    price: 29,
+    currency: 'NZD',
+    category: 'Design',
+    features: ['10+ Templates', 'Figma Files', 'Design System', 'Brand Guidelines'],
+    image: '/images/products/figma-templates.jpg',
+    popular: false
+  },
+  {
+    id: 'code-snippets',
+    title: 'Code Snippets Collection',
+    description: 'Optimized code snippets for common web development tasks, organized by technology.',
+    price: 0,
+    currency: 'NZD',
+    category: 'Development',
+    features: ['100+ Snippets', 'Multiple Languages', 'Documentation', 'Regular Updates'],
+    image: '/images/products/code-snippets.jpg',
+    popular: true
+  },
+  {
+    id: 'icon-sets',
+    title: 'Custom Icon Sets',
+    description: 'Professional SVG icon collections for business and technical applications.',
+    price: 19,
+    currency: 'NZD',
+    category: 'Design',
+    features: ['200+ Icons', 'SVG Format', 'Multiple Styles', 'Commercial License'],
+    image: '/images/products/icon-sets.jpg',
+    popular: false
+  },
+  {
+    id: 'color-palettes',
+    title: 'Color Palette Collection',
+    description: 'Curated color schemes for professional web design projects with accessibility considerations.',
+    price: 0,
+    currency: 'NZD',
+    category: 'Design',
+    features: ['20+ Palettes', 'Accessibility Tested', 'Multiple Formats', 'Usage Guidelines'],
+    image: '/images/products/color-palettes.jpg',
+    popular: true
+  },
+  {
+    id: 'typography-systems',
+    title: 'Typography Systems',
+    description: 'Font pairings and typography systems optimized for modern websites and applications.',
+    price: 15,
+    currency: 'NZD',
+    category: 'Design',
+    features: ['Font Pairings', 'CSS Variables', 'Responsive Scales', 'Performance Optimized'],
+    image: '/images/products/typography.jpg',
+    popular: false
+  }
+];
+---
+
+<Layout 
+  title="Digital Products - Connor Berghoffer"
+  description="Professional digital assets, code snippets, and design resources for modern web development"
+>
+  <main class="min-h-screen bg-warmBeige dark:bg-darkBeige">
+    <div class="container mx-auto px-6 sm:px-8 py-16">
+      <!-- Header -->
+      <div class="text-center mb-16">
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-charcoal dark:text-darkCream mb-6">
+          Digital Products
+        </h1>
+        <p class="text-lg text-charcoal/70 dark:text-darkCream/70 max-w-3xl mx-auto">
+          Professional digital assets, code snippets, and design resources to accelerate your web development projects.
+        </p>
+      </div>
+      
+      <!-- Products Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
+        {products.map((product) => (
+          <div class="bg-white dark:bg-darkBeige rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow duration-300">
+            <!-- Product Image -->
+            <div class="h-48 bg-gray-200 dark:bg-gray-700 flex items-center justify-center relative">
+              <div class="text-gray-500 dark:text-gray-400 text-center">
+                <div class="w-16 h-16 bg-warmBrown dark:bg-darkGold rounded-lg flex items-center justify-center mx-auto mb-2">
+                  <span class="text-white text-2xl">
+                    {product.category === 'Development' ? '💻' : '🎨'}
+                  </span>
+                </div>
+                <p class="text-sm">{product.title}</p>
+              </div>
+              {product.popular && (
+                <div class="absolute top-4 right-4 bg-warmBrown dark:bg-darkGold text-white text-xs px-2 py-1 rounded">
+                  Popular
+                </div>
+              )}
+            </div>
+            
+            <!-- Product Content -->
+            <div class="p-6">
+              <div class="flex items-center gap-2 mb-2">
+                <span class="text-xs bg-warmBrown/10 text-warmBrown dark:text-darkGold px-2 py-1 rounded">
+                  {product.category}
+                </span>
+              </div>
+              
+              <h3 class="text-xl font-semibold text-charcoal dark:text-darkCream mb-3">
+                {product.title}
+              </h3>
+              
+              <p class="text-charcoal/70 dark:text-darkCream/70 mb-4">
+                {product.description}
+              </p>
+              
+              <!-- Features -->
+              <ul class="space-y-1 mb-6">
+                {product.features.map((feature) => (
+                  <li class="flex items-center gap-2 text-sm text-charcoal/60 dark:text-darkCream/60">
+                    <span class="text-warmBrown dark:text-darkGold text-xs">•</span>
+                    <span>{feature}</span>
+                  </li>
+                ))}
+              </ul>
+              
+              <!-- Price and CTA -->
+              <div class="flex items-center justify-between">
+                <div class="text-2xl font-bold text-charcoal dark:text-darkCream">
+                  {product.price === 0 ? 'Free' : `${product.currency} $${product.price}`}
+                </div>
+                <button class="bg-warmBrown dark:bg-darkGold text-white px-4 py-2 rounded-lg hover:bg-cognac dark:hover:bg-darkCognac transition-colors font-medium">
+                  {product.price === 0 ? 'Download' : 'Purchase'}
+                </button>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+      
+      <!-- Custom Development CTA -->
+      <div class="bg-charcoal dark:bg-darkCharcoal rounded-lg p-8 text-center">
+        <h2 class="text-3xl font-bold text-white mb-4">Need Something Custom?</h2>
+        <p class="text-gray-300 mb-6 max-w-2xl mx-auto">
+          I can create custom digital assets, components, or complete solutions tailored to your specific project needs.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a 
+            href="/contact" 
+            class="bg-warmBrown dark:bg-darkGold text-white px-8 py-3 rounded-lg hover:bg-cognac dark:hover:bg-darkCognac transition-colors font-medium"
+          >
+            Request Custom Work
+          </a>
+          <a 
+            href="/services" 
+            class="border border-warmBrown dark:border-darkGold text-warmBrown dark:text-darkGold px-8 py-3 rounded-lg hover:bg-warmBrown dark:hover:bg-darkGold hover:text-white transition-colors font-medium"
+          >
+            View Services
+          </a>
+        </div>
+      </div>
+    </div>
+  </main>
+</Layout>

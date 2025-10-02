@@ -1,0 +1,25 @@
+---
+import { getFeaturedPosts } from '../../data/content';
+import NewsCard from '../ui/NewsCard.astro';
+import { BREAKPOINTS } from '../../types/breakpoints';
+
+// Get featured posts for the news section
+const featuredPosts = getFeaturedPosts(3);
+---
+
+<section id="news" class="min-h-screen relative z-30 bg-warmBeige dark:bg-darkBeige">
+  <div class="w-full h-full relative px-6 sm:px-12 lg:px-24 py-12 lg:py-24">
+    <!-- Header -->
+    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-8 lg:mb-16 gap-4">
+      <h2 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-charcoal dark:text-darkCream">News</h2>
+      <a href="/blog" class="text-base sm:text-lg underline text-charcoal dark:text-darkCream hover:text-warmBrown dark:hover:text-darkGold transition-colors">ALL NEWS</a>
+    </div>
+    
+    <!-- News Cards Grid - Responsive -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 min-h-[400px] lg:min-h-[60vh]">
+      {featuredPosts.map((post) => (
+        <NewsCard post={post} featured={true} />
+      ))}
+    </div>
+  </div>
+</section>

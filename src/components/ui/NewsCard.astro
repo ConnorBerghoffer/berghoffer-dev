@@ -1,0 +1,49 @@
+---
+import type { BlogPost } from '../../data/content';
+
+export interface Props {
+  post: BlogPost;
+  featured?: boolean;
+}
+
+const { post, featured = false } = Astro.props;
+
+const formatDate = (dateString: string) => {
+  const date = new Date(dateString);
+  return date.toLocaleDateString('en-GB', {
+    day: '2-digit',
+    month: '2-digit',
+    year: 'numeric'
+  });
+};
+---
+
+<article class="bg-white dark:bg-darkBeige overflow-hidden shadow-lg group cursor-pointer flex flex-col hover:shadow-xl transition-shadow duration-300">
+  <div class="relative flex-1 overflow-hidden">
+    <img 
+      src={post.image.src} 
+      alt={post.image.alt} 
+      class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+    />
+    <div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-30 transition-all duration-300 flex items-center justify-center">
+      <div class="opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+        <div class="border-2 border-white px-6 py-3">
+          <span class="text-white font-medium text-sm">READ MORE</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="p-6 bg-charcoal dark:bg-darkCharcoal">
+    <p class="text-sm mb-2 text-gray-400 dark:text-gray-500">{formatDate(post.publishedAt)}</p>
+    <h3 class="text-white dark:text-darkCream text-lg font-medium leading-tight">
+      {post.title}
+    </h3>
+    {featured && (
+      <div class="mt-2">
+        <span class="inline-block bg-warmBrown dark:bg-darkGold text-white text-xs px-2 py-1 rounded">
+          {post.category.toUpperCase()}
+        </span>
+      </div>
+    )}
+  </div>
+</article>

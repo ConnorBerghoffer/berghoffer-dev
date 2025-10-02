@@ -1,0 +1,217 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout 
+  title="Contact - Strategic Technology Solutions | Connor Berghoffer"
+  description="Get in touch for strategic technology solutions, startup consulting, and technical leadership. Based in Auckland, New Zealand. Free initial consultation available."
+>
+  <main class="min-h-screen bg-warmBeige dark:bg-darkBeige">
+    <div class="container mx-auto px-8 py-16">
+      <div class="mb-12">
+        <h1 class="text-4xl font-bold text-charcoal dark:text-darkCream mb-4">Contact</h1>
+        <p class="text-lg text-charcoal/70 dark:text-darkCream/70">
+          Ready to start your next project? Let's discuss how I can help your business grow.
+        </p>
+      </div>
+      
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+        <div>
+          <h2 class="text-2xl font-semibold mb-6 text-charcoal dark:text-darkCream">Get in Touch</h2>
+          <p class="text-charcoal/80 dark:text-darkCream/80 mb-8">
+            Have a project in mind or want to collaborate? I'd love to hear from you! 
+            I'm based in Auckland and work with businesses across New Zealand.
+          </p>
+          
+          <div class="space-y-6">
+            <div class="flex items-center">
+              <div class="w-12 h-12 bg-warmBrown dark:bg-darkGold rounded-full flex items-center justify-center mr-4">
+                <span class="text-white text-lg">📧</span>
+              </div>
+              <div>
+                <p class="text-charcoal dark:text-darkCream font-medium">Email</p>
+                <a href="mailto:hello@berghoffer.dev" class="text-warmBrown dark:text-darkGold hover:text-cognac dark:hover:text-darkCognac transition-colors">
+                  hello@berghoffer.dev
+                </a>
+              </div>
+            </div>
+            
+            <div class="flex items-center">
+              <div class="w-12 h-12 bg-warmBrown dark:bg-darkGold rounded-full flex items-center justify-center mr-4">
+                <span class="text-white text-lg">📍</span>
+              </div>
+              <div>
+                <p class="text-charcoal dark:text-darkCream font-medium">Location</p>
+                <p class="text-charcoal/80 dark:text-darkCream/80">Auckland, New Zealand</p>
+              </div>
+            </div>
+            
+            <div class="flex items-center">
+              <div class="w-12 h-12 bg-warmBrown dark:bg-darkGold rounded-full flex items-center justify-center mr-4">
+                <span class="text-white text-lg">⏰</span>
+              </div>
+              <div>
+                <p class="text-charcoal dark:text-darkCream font-medium">Response Time</p>
+                <p class="text-charcoal/80 dark:text-darkCream/80">Within 24 hours</p>
+              </div>
+            </div>
+          </div>
+          
+          <div class="mt-8 p-6 bg-charcoal/5 dark:bg-darkCream/5 rounded-lg">
+            <h3 class="text-lg font-semibold text-charcoal dark:text-darkCream mb-3">What to expect:</h3>
+            <ul class="space-y-2 text-charcoal/80 dark:text-darkCream/80">
+              <li class="flex items-start gap-2">
+                <span class="text-warmBrown dark:text-darkGold text-sm">•</span>
+                <span>Free initial consultation to understand your needs</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-warmBrown dark:text-darkGold text-sm">•</span>
+                <span>Detailed project proposal with timeline and pricing</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-warmBrown dark:text-darkGold text-sm">•</span>
+                <span>Regular updates throughout the development process</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+        
+        <div>
+          <form class="space-y-6" id="contact-form">
+            <div>
+              <label for="name" class="block text-sm font-medium text-charcoal dark:text-darkCream mb-2">Name *</label>
+              <input 
+                type="text" 
+                id="name" 
+                name="name" 
+                class="w-full px-4 py-3 border border-charcoal/20 dark:border-darkCream/20 rounded-lg focus:ring-2 focus:ring-warmBrown dark:focus:ring-darkGold focus:border-warmBrown dark:focus:border-darkGold bg-white dark:bg-darkBeige text-charcoal dark:text-darkCream transition-colors" 
+                required
+              >
+            </div>
+            
+            <div>
+              <label for="email" class="block text-sm font-medium text-charcoal dark:text-darkCream mb-2">Email *</label>
+              <input 
+                type="email" 
+                id="email" 
+                name="email" 
+                class="w-full px-4 py-3 border border-charcoal/20 dark:border-darkCream/20 rounded-lg focus:ring-2 focus:ring-warmBrown dark:focus:ring-darkGold focus:border-warmBrown dark:focus:border-darkGold bg-white dark:bg-darkBeige text-charcoal dark:text-darkCream transition-colors" 
+                required
+              >
+            </div>
+            
+            <div>
+              <label for="company" class="block text-sm font-medium text-charcoal dark:text-darkCream mb-2">Company</label>
+              <input 
+                type="text" 
+                id="company" 
+                name="company" 
+                class="w-full px-4 py-3 border border-charcoal/20 dark:border-darkCream/20 rounded-lg focus:ring-2 focus:ring-warmBrown dark:focus:ring-darkGold focus:border-warmBrown dark:focus:border-darkGold bg-white dark:bg-darkBeige text-charcoal dark:text-darkCream transition-colors"
+              >
+            </div>
+            
+            <div>
+              <label for="project-type" class="block text-sm font-medium text-charcoal dark:text-darkCream mb-2">Project Type</label>
+              <select 
+                id="project-type" 
+                name="project-type" 
+                class="w-full px-4 py-3 border border-charcoal/20 dark:border-darkCream/20 rounded-lg focus:ring-2 focus:ring-warmBrown dark:focus:ring-darkGold focus:border-warmBrown dark:focus:border-darkGold bg-white dark:bg-darkBeige text-charcoal dark:text-darkCream transition-colors"
+              >
+                <option value="">Select a project type</option>
+                <option value="product-strategy">Product Strategy & Technical Architecture</option>
+                <option value="fullstack-development">Full-Stack Development</option>
+                <option value="startup-consulting">Startup Technical Leadership</option>
+                <option value="mobile-development">Mobile App Development</option>
+                <option value="technical-consulting">Technical Consulting</option>
+                <option value="team-building">Technical Team Building</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+            
+            <div>
+              <label for="budget" class="block text-sm font-medium text-charcoal dark:text-darkCream mb-2">Budget Range</label>
+              <select 
+                id="budget" 
+                name="budget" 
+                class="w-full px-4 py-3 border border-charcoal/20 dark:border-darkCream/20 rounded-lg focus:ring-2 focus:ring-warmBrown dark:focus:ring-darkGold focus:border-warmBrown dark:focus:border-darkGold bg-white dark:bg-darkBeige text-charcoal dark:text-darkCream transition-colors"
+              >
+                <option value="">Select budget range</option>
+                <option value="under-5k">Under $5,000</option>
+                <option value="5k-10k">$5,000 - $10,000</option>
+                <option value="10k-25k">$10,000 - $25,000</option>
+                <option value="25k-50k">$25,000 - $50,000</option>
+                <option value="50k-plus">$50,000+</option>
+                <option value="ongoing">Ongoing partnership</option>
+                <option value="discuss">Let's discuss</option>
+              </select>
+            </div>
+            
+            <div>
+              <label for="timeline" class="block text-sm font-medium text-charcoal dark:text-darkCream mb-2">Timeline</label>
+              <select 
+                id="timeline" 
+                name="timeline" 
+                class="w-full px-4 py-3 border border-charcoal/20 dark:border-darkCream/20 rounded-lg focus:ring-2 focus:ring-warmBrown dark:focus:ring-darkGold focus:border-warmBrown dark:focus:border-darkGold bg-white dark:bg-darkBeige text-charcoal dark:text-darkCream transition-colors"
+              >
+                <option value="">Select timeline</option>
+                <option value="asap">ASAP</option>
+                <option value="1-month">Within 1 month</option>
+                <option value="2-3-months">2-3 months</option>
+                <option value="3-6-months">3-6 months</option>
+                <option value="6-months-plus">6+ months</option>
+                <option value="flexible">Flexible</option>
+              </select>
+            </div>
+            
+            <div>
+              <label for="message" class="block text-sm font-medium text-charcoal dark:text-darkCream mb-2">Message *</label>
+              <textarea 
+                id="message" 
+                name="message" 
+                rows="4" 
+                class="w-full px-4 py-3 border border-charcoal/20 dark:border-darkCream/20 rounded-lg focus:ring-2 focus:ring-warmBrown dark:focus:ring-darkGold focus:border-warmBrown dark:focus:border-darkGold bg-white dark:bg-darkBeige text-charcoal dark:text-darkCream transition-colors resize-vertical" 
+                placeholder="Tell me about your project, timeline, and any specific requirements..."
+                required
+              ></textarea>
+            </div>
+            
+            <button 
+              type="submit" 
+              class="w-full bg-warmBrown dark:bg-darkGold text-white py-3 px-6 rounded-lg hover:bg-cognac dark:hover:text-darkCream hover:text-white transition-colors font-medium"
+            >
+              Send Message
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </main>
+</Layout>
+
+<script>
+  // Contact form handling
+  document.getElementById('contact-form')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    
+    const formData = new FormData(e.target as HTMLFormElement);
+    const data = Object.fromEntries(formData.entries());
+    
+    // Basic form validation
+    if (!data.name || !data.email || !data.message) {
+      alert('Please fill in all required fields.');
+      return;
+    }
+    
+    // Email validation
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(data.email as string)) {
+      alert('Please enter a valid email address.');
+      return;
+    }
+    
+    // For now, just show a success message
+    // In production, you would send this to a backend service
+    alert('Thank you for your message! I\'ll get back to you within 24 hours.');
+    (e.target as HTMLFormElement).reset();
+  });
+</script>

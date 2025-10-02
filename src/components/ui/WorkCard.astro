@@ -1,0 +1,43 @@
+---
+export interface Props {
+  title: string;
+  description: string;
+  href: string;
+  gradientFrom: string;
+  gradientTo: string;
+  icon?: string;
+  text?: string;
+}
+
+const { title, description, href, gradientFrom, gradientTo, icon, text } = Astro.props;
+---
+
+<div class="work-item group">
+  <div class={`aspect-square bg-gradient-to-br ${gradientFrom} ${gradientTo} flex items-center justify-center border-b border-white`}>
+    {icon ? (
+      <div class="text-white text-4xl">{icon}</div>
+    ) : text ? (
+      <div class="text-white text-6xl font-bold">{text}</div>
+    ) : null}
+  </div>
+  <div class="p-6">
+    <div class="flex justify-between items-start">
+      <div>
+        <h3 class="text-white text-xl font-semibold mb-2">{title}</h3>
+        <p class="text-gray-400 text-sm">{description}</p>
+      </div>
+      <a href={href} class="text-gray-400 hover:text-white underline text-sm transition-colors duration-200">View more</a>
+    </div>
+  </div>
+</div>
+
+<style>
+  .work-item {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  
+  .work-item:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+  }
+</style>

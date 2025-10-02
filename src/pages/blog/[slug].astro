@@ -1,0 +1,101 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { getPostBySlug, blogPosts } from '../../data/content';
+
+export async function getStaticPaths() {
+  return blogPosts.map((post) => ({
+    params: { slug: post.slug },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+
+if (!post) {
+  return Astro.redirect('/404');
+}
+
+const formatDate = (dateString: string) => {
+  const date = new Date(dateString);
+  return date.toLocaleDateString('en-US', {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric'
+  });
+};
+---
+
+<Layout 
+  title={`${post.title} - Blog`}
+  description={post.excerpt}
+  image={post.image.src}
+  type="article"
+>
+  <main class="ml-12 min-h-screen bg-warmBeige dark:bg-darkBeige">
+    <div class="container mx-auto px-8 py-16">
+      <!-- Article Header -->
+      <div class="mb-12 max-w-4xl">
+        <div class="flex items-center gap-2 mb-4">
+          <span class="inline-block bg-warmBrown text-white text-sm px-3 py-1 rounded">
+            {post.category.toUpperCase()}
+          </span>
+          <span class="text-charcoal/70 dark:text-darkCream/70">{post.readTime} min read</span>
+        </div>
+        
+        <h1 class="text-5xl font-bold text-charcoal dark:text-darkCream mb-6 leading-tight">
+          {post.title}
+        </h1>
+        
+        <div class="flex items-center gap-4 text-charcoal/70 dark:text-darkCream/70 mb-8">
+          <span>By {post.author}</span>
+          <span>•</span>
+          <span>{formatDate(post.publishedAt)}</span>
+        </div>
+        
+        <p class="text-xl text-charcoal/80 dark:text-darkCream/80 mb-8">
+          {post.excerpt}
+        </p>
+      </div>
+
+      <!-- Article Image -->
+      <div class="mb-12">
+        <img 
+          src={post.image.src} 
+          alt={post.image.alt}
+          class="w-full h-96 object-cover rounded-lg shadow-lg"
+        />
+      </div>
+
+      <!-- Article Content -->
+      <div class="max-w-4xl">
+        <div class="prose prose-lg prose-charcoal dark:prose-invert max-w-none">
+          <div class="text-charcoal dark:text-darkCream leading-relaxed">
+            {post.content}
+          </div>
+        </div>
+      </div>
+
+      <!-- Tags -->
+      <div class="mt-12 pt-8 border-t border-charcoal/20 dark:border-darkCream/20">
+        <h3 class="text-lg font-semibold text-charcoal dark:text-darkCream mb-4">Tags</h3>
+        <div class="flex flex-wrap gap-2">
+          {post.tags.map((tag) => (
+            <span class="bg-warmBrown/10 text-warmBrown px-3 py-1 rounded-full text-sm">
+              #{tag}
+            </span>
+          ))}
+        </div>
+      </div>
+
+      <!-- Navigation -->
+      <div class="mt-12 flex justify-between">
+        <a 
+          href="/blog" 
+          class="border border-warmBrown text-warmBrown px-6 py-3 rounded-lg hover:bg-warmBrown hover:text-white transition-colors font-medium"
+        >
+          ← Back to Blog
+        </a>
+      </div>
+    </div>
+  </main>
+</Layout>

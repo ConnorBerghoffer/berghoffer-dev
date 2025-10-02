@@ -1,0 +1,100 @@
+---
+// About section component
+import { BREAKPOINTS } from '../../types/breakpoints';
+---
+
+<section id="about" class="min-h-screen relative z-30" style="background-color: #272727;">
+  <div class="w-full h-full relative px-6 sm:px-12 lg:px-24 py-12 lg:py-24">
+    <!-- Title - MY STORY - Using responsive design system -->
+    <div class="top-0 left-0 w-full h-auto flex items-start justify-start mb-8 lg:mb-0">
+      <h1 class="tracking-tightest w-full lg:w-[107.25rem] relative font-normal leading-none text-left" 
+          style="color: #2d2d2d;"
+          class="text-4xl sm:text-6xl md:text-8xl lg:text-[12rem] xl:text-[15rem]">
+        MY STORY
+      </h1>
+    </div>
+    
+    <!-- Content Grid - Using responsive design system -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 relative z-50">
+      <!-- Left Column - Paragraph -->
+      <div class="order-2 lg:order-1">
+        <p class="text-white leading-relaxed mb-8
+                   text-base sm:text-lg md:text-xl lg:text-2xl">
+          I started in the music industry, building Propel Music - New Zealand's premier electronic music platform. 
+          Then co-founded SureThing, a legal tech solution for documenting agreements.
+          Now I help other businesses avoid the mistakes I learned from building my own companies.
+        </p>
+        
+        <!-- Image - Mobile first with responsive sizing -->
+        <div class="w-full lg:w-2/3 aspect-square mb-8 lg:mb-0">
+          <img 
+            src="/images/about-image.jpg" 
+            alt="Professional headshot" 
+            class="w-full bg-black h-full object-cover rounded-lg"
+          />
+        </div>
+      </div>
+
+      <!-- Right Column - Statistics and Content -->
+      <div class="order-1 lg:order-2">
+        <div class="text-white text-center space-y-8 lg:space-y-12">
+          <!-- Statistics - Responsive sizing -->
+          <div class="grid grid-cols-2 gap-8 mb-8">
+            <div class="text-center">
+              <div class="font-bold text-3xl sm:text-4xl md:text-6xl lg:text-8xl xl:text-9xl">2</div>
+              <div class="text-gray-300 text-xs sm:text-sm md:text-base lg:text-lg">companies founded</div>
+            </div>
+            <div class="text-center">
+              <div class="font-bold text-3xl sm:text-4xl md:text-6xl lg:text-8xl xl:text-9xl">5+</div>
+              <div class="text-gray-300 text-xs sm:text-sm md:text-base lg:text-lg">years building products</div>
+            </div>
+          </div>
+          
+          <!-- Business Solutions Content - Responsive typography -->
+          <div class="text-left space-y-4">
+            <h2 class="font-bold text-lg sm:text-xl md:text-2xl lg:text-3xl">Strategic Technology Partner</h2>
+            <p class="text-white text-sm sm:text-base md:text-lg lg:text-xl">
+              I'm not just a developer - I'm a business partner who happens to code. 
+              I understand both technical challenges and business strategy because I've built companies from the ground up.
+            </p>
+            <p class="text-white text-sm sm:text-base md:text-lg lg:text-xl">
+              This means faster decisions, better solutions, and technology that actually drives business growth from day one.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Use breakpoint system for consistent responsive behavior */
+  @media (max-width: 375px) {
+    h1 {
+      font-size: 2.5rem !important;
+      line-height: 0.9 !important;
+    }
+  }
+  
+  /* Mobile optimizations */
+  @media (max-width: 1023px) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+    
+    .order-1 {
+      order: 1;
+    }
+    
+    .order-2 {
+      order: 2;
+    }
+  }
+  
+  /* Large desktop optimizations */
+  @media (min-width: 1920px) {
+    h1 {
+      font-size: 16rem !important;
+    }
+  }
+</style>

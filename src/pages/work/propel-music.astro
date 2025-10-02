@@ -1,0 +1,185 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { getProjectBySlug } from '../../data/content';
+
+const project = getProjectBySlug('propel-music');
+---
+
+<Layout 
+  title={`${project?.title} - Connor Berghoffer`}
+  description={project?.longDescription}
+>
+  <main class="min-h-screen bg-warmBeige dark:bg-darkBeige">
+    <!-- Hero Section -->
+    <section class="relative py-16 lg:py-24">
+      <div class="container mx-auto px-8">
+        <div class="max-w-4xl mx-auto">
+          <div class="mb-8">
+            <a href="/work" class="text-blue-500 hover:text-blue-600 transition-colors">
+              ← Back to Work
+            </a>
+          </div>
+          
+          <h1 class="text-4xl lg:text-6xl font-bold text-charcoal dark:text-darkCream mb-6">
+            {project?.title}
+          </h1>
+          
+          <p class="text-xl lg:text-2xl text-charcoal/70 dark:text-darkCream/70 mb-8">
+            {project?.longDescription}
+          </p>
+          
+          <div class="flex flex-wrap gap-4 mb-8">
+            {project?.technologies.map((tech) => (
+              <span class="bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 px-3 py-1 rounded-full text-sm">
+                {tech}
+              </span>
+            ))}
+          </div>
+          
+          {project?.liveUrl && (
+            <a 
+              href={project.liveUrl} 
+              target="_blank" 
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 bg-blue-500 hover:bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold transition-colors"
+            >
+              View Live Site
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+              </svg>
+            </a>
+          )}
+        </div>
+      </div>
+    </section>
+
+    <!-- Project Details -->
+    <section class="py-16 lg:py-24 bg-white dark:bg-gray-800">
+      <div class="container mx-auto px-8">
+        <div class="max-w-4xl mx-auto">
+          <h2 class="text-3xl lg:text-4xl font-bold text-charcoal dark:text-darkCream mb-12">
+            Project Overview
+          </h2>
+          
+          <div class="prose prose-lg max-w-none text-charcoal/80 dark:text-darkCream/80">
+            <p class="text-xl mb-8">
+              Propel Music represents my journey from music producer to tech entrepreneur. As someone deeply involved in New Zealand's electronic music scene, I saw firsthand the challenges event organizers and artists faced with fragmented booking systems and complicated payment processing.
+            </p>
+            
+            <h3 class="text-2xl font-bold text-charcoal dark:text-darkCream mb-4">The Problem</h3>
+            <p class="mb-6">
+              The electronic music community in New Zealand was struggling with:
+            </p>
+            <ul class="list-disc pl-6 mb-8">
+              <li>Fragmented booking systems that didn't work together</li>
+              <li>Complicated payment processing for small events</li>
+              <li>No centralized platform for artists to showcase their work</li>
+              <li>Lack of community connection and discovery</li>
+            </ul>
+            
+            <h3 class="text-2xl font-bold text-charcoal dark:text-darkCream mb-4">My Approach</h3>
+            <p class="mb-6">
+              Instead of just complaining about these problems, I decided to solve them. I taught myself web development and built Propel Music as a comprehensive platform that addressed all these pain points.
+            </p>
+            
+            <h3 class="text-2xl font-bold text-charcoal dark:text-darkCream mb-4">Technical Implementation</h3>
+            <p class="mb-6">
+              Built with TypeScript and modern web technologies, focusing on:
+            </p>
+            <ul class="list-disc pl-6 mb-8">
+              <li>Real-time booking and scheduling system</li>
+              <li>Secure payment processing integration</li>
+              <li>Responsive design optimized for mobile-heavy music community</li>
+              <li>Performance optimization for music-heavy content</li>
+              <li>Scalable architecture for growing user base</li>
+            </ul>
+            
+            <h3 class="text-2xl font-bold text-charcoal dark:text-darkCream mb-4">Key Features</h3>
+            <div class="grid md:grid-cols-2 gap-6 mb-8">
+              <div class="bg-warmBeige dark:bg-darkBeige p-6 rounded-lg">
+                <h4 class="font-bold text-charcoal dark:text-darkCream mb-2">Event Management</h4>
+                <p class="text-charcoal/70 dark:text-darkCream/70">Complete booking and scheduling system for events</p>
+              </div>
+              <div class="bg-warmBeige dark:bg-darkBeige p-6 rounded-lg">
+                <h4 class="font-bold text-charcoal dark:text-darkCream mb-2">Artist Profiles</h4>
+                <p class="text-charcoal/70 dark:text-darkCream/70">Professional portfolios for DJs and producers</p>
+              </div>
+              <div class="bg-warmBeige dark:bg-darkBeige p-6 rounded-lg">
+                <h4 class="font-bold text-charcoal dark:text-darkCream mb-2">Payment Processing</h4>
+                <p class="text-charcoal/70 dark:text-darkCream/70">Integrated payment system for bookings</p>
+              </div>
+              <div class="bg-warmBeige dark:bg-darkBeige p-6 rounded-lg">
+                <h4 class="font-bold text-charcoal dark:text-darkCream mb-2">Community Features</h4>
+                <p class="text-charcoal/70 dark:text-darkCream/70">Social elements to connect the music scene</p>
+              </div>
+            </div>
+            
+            <h3 class="text-2xl font-bold text-charcoal dark:text-darkCream mb-4">Key Learnings</h3>
+            <p class="mb-6">
+              Building Propel Music taught me that successful platforms require deep understanding of the community they serve. Technical excellence is important, but user experience and community engagement are what drive adoption and growth.
+            </p>
+            <p class="mb-8">
+              The project also reinforced the importance of starting with a clear problem and validating solutions with real users before building complex features.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Results Section -->
+    <section class="py-16 lg:py-24">
+      <div class="container mx-auto px-8">
+        <div class="max-w-4xl mx-auto">
+          <h2 class="text-3xl lg:text-4xl font-bold text-charcoal dark:text-darkCream mb-12 text-center">
+            Impact & Results
+          </h2>
+          
+          <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+            <div class="text-center">
+              <div class="text-4xl font-bold text-blue-500 mb-2">1</div>
+              <div class="text-charcoal dark:text-darkCream font-semibold mb-1">Platform Built</div>
+              <div class="text-charcoal/70 dark:text-darkCream/70 text-sm">Complete music platform</div>
+            </div>
+            <div class="text-center">
+              <div class="text-4xl font-bold text-green-500 mb-2">100%</div>
+              <div class="text-charcoal dark:text-darkCream font-semibold mb-1">Payment Integration</div>
+              <div class="text-charcoal/70 dark:text-darkCream/70 text-sm">Secure payment processing</div>
+            </div>
+            <div class="text-center">
+              <div class="text-4xl font-bold text-purple-500 mb-2">∞</div>
+              <div class="text-charcoal dark:text-darkCream font-semibold mb-1">Community Focus</div>
+              <div class="text-charcoal/70 dark:text-darkCream/70 text-sm">Built for music community</div>
+            </div>
+            <div class="text-center">
+              <div class="text-4xl font-bold text-orange-500 mb-2">5+</div>
+              <div class="text-charcoal dark:text-darkCream font-semibold mb-1">Years Learning</div>
+              <div class="text-charcoal/70 dark:text-darkCream/70 text-sm">Entrepreneurial experience</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-16 lg:py-24 bg-white dark:bg-gray-800">
+      <div class="container mx-auto px-8">
+        <div class="max-w-4xl mx-auto text-center">
+          <h2 class="text-3xl lg:text-4xl font-bold text-charcoal dark:text-darkCream mb-8">
+            Ready to Build Your Platform?
+          </h2>
+          <p class="text-xl text-charcoal/70 dark:text-darkCream/70 mb-8">
+            I help businesses build strategic technology solutions that drive growth. Let's discuss your project.
+          </p>
+          <div class="flex flex-col sm:flex-row gap-4 justify-center">
+            <a href="/contact" class="bg-blue-500 hover:bg-blue-600 text-white px-8 py-4 rounded-lg font-semibold transition-colors">
+              Start Your Project
+            </a>
+            <a href="/work" class="border-2 border-blue-500 text-blue-500 hover:bg-blue-500 hover:text-white px-8 py-4 rounded-lg font-semibold transition-colors">
+              View More Work
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</Layout>

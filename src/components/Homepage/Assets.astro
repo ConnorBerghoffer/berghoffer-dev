@@ -1,0 +1,136 @@
+---
+// Assets section component - showcase digital assets and resources
+import { BREAKPOINTS } from '../../types/breakpoints';
+---
+
+<section id="assets" class="min-h-screen relative z-30" style="background-color: #272727;">
+  <div class="w-full h-full relative px-6 sm:px-12 lg:px-24 py-12 lg:py-24">
+    <!-- Header -->
+    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-8 lg:mb-16 gap-4">
+      <h2 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-white">Assets</h2>
+      <p class="text-lg text-gray-300 max-w-2xl">
+        Digital resources and tools for modern web development
+      </p>
+    </div>
+    
+    <!-- Assets Grid -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+      <!-- Asset 1: UI Components -->
+      <div class="bg-gray-800 rounded-lg p-6 hover:bg-gray-700 transition-colors duration-300">
+        <div class="w-12 h-12 bg-warmBrown rounded-lg flex items-center justify-center mb-4">
+          <span class="text-white text-xl">🎨</span>
+        </div>
+        <h3 class="text-xl font-semibold text-white mb-2">UI Components</h3>
+        <p class="text-gray-300 mb-4">
+          Reusable React and Astro components for modern web applications
+        </p>
+        <div class="flex items-center justify-between">
+          <span class="text-warmBrown font-medium">Free</span>
+          <a href="#" class="text-white underline hover:text-warmBrown transition-colors">
+            View →
+          </a>
+        </div>
+      </div>
+
+      <!-- Asset 2: Design Templates -->
+      <div class="bg-gray-800 rounded-lg p-6 hover:bg-gray-700 transition-colors duration-300">
+        <div class="w-12 h-12 bg-warmBrown rounded-lg flex items-center justify-center mb-4">
+          <span class="text-white text-xl">📐</span>
+        </div>
+        <h3 class="text-xl font-semibold text-white mb-2">Design Templates</h3>
+        <p class="text-gray-300 mb-4">
+          Professional Figma templates for business websites and applications
+        </p>
+        <div class="flex items-center justify-between">
+          <span class="text-warmBrown font-medium">$29</span>
+          <a href="#" class="text-white underline hover:text-warmBrown transition-colors">
+            View →
+          </a>
+        </div>
+      </div>
+
+      <!-- Asset 3: Code Snippets -->
+      <div class="bg-gray-800 rounded-lg p-6 hover:bg-gray-700 transition-colors duration-300">
+        <div class="w-12 h-12 bg-warmBrown rounded-lg flex items-center justify-center mb-4">
+          <span class="text-white text-xl">💻</span>
+        </div>
+        <h3 class="text-xl font-semibold text-white mb-2">Code Snippets</h3>
+        <p class="text-gray-300 mb-4">
+          Optimized code snippets for common web development tasks
+        </p>
+        <div class="flex items-center justify-between">
+          <span class="text-warmBrown font-medium">Free</span>
+          <a href="#" class="text-white underline hover:text-warmBrown transition-colors">
+            View →
+          </a>
+        </div>
+      </div>
+
+      <!-- Asset 4: Icon Sets -->
+      <div class="bg-gray-800 rounded-lg p-6 hover:bg-gray-700 transition-colors duration-300">
+        <div class="w-12 h-12 bg-warmBrown rounded-lg flex items-center justify-center mb-4">
+          <span class="text-white text-xl">🔗</span>
+        </div>
+        <h3 class="text-xl font-semibold text-white mb-2">Icon Sets</h3>
+        <p class="text-gray-300 mb-4">
+          Custom SVG icon collections for business and technical applications
+        </p>
+        <div class="flex items-center justify-between">
+          <span class="text-warmBrown font-medium">$19</span>
+          <a href="#" class="text-white underline hover:text-warmBrown transition-colors">
+            View →
+          </a>
+        </div>
+      </div>
+
+      <!-- Asset 5: Color Palettes -->
+      <div class="bg-gray-800 rounded-lg p-6 hover:bg-gray-700 transition-colors duration-300">
+        <div class="w-12 h-12 bg-warmBrown rounded-lg flex items-center justify-center mb-4">
+          <span class="text-white text-xl">🎨</span>
+        </div>
+        <h3 class="text-xl font-semibold text-white mb-2">Color Palettes</h3>
+        <p class="text-gray-300 mb-4">
+          Curated color schemes for professional web design projects
+        </p>
+        <div class="flex items-center justify-between">
+          <span class="text-warmBrown font-medium">Free</span>
+          <a href="#" class="text-white underline hover:text-warmBrown transition-colors">
+            View →
+          </a>
+        </div>
+      </div>
+
+      <!-- Asset 6: Typography -->
+      <div class="bg-gray-800 rounded-lg p-6 hover:bg-gray-700 transition-colors duration-300">
+        <div class="w-12 h-12 bg-warmBrown rounded-lg flex items-center justify-center mb-4">
+          <span class="text-white text-xl">📝</span>
+        </div>
+        <h3 class="text-xl font-semibold text-white mb-2">Typography</h3>
+        <p class="text-gray-300 mb-4">
+          Font pairings and typography systems for modern websites
+        </p>
+        <div class="flex items-center justify-between">
+          <span class="text-warmBrown font-medium">$15</span>
+          <a href="#" class="text-white underline hover:text-warmBrown transition-colors">
+            View →
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- CTA Section -->
+    <div class="mt-16 text-center">
+      <h3 class="text-2xl font-semibold text-white mb-4">Need Custom Assets?</h3>
+      <p class="text-gray-300 mb-6 max-w-2xl mx-auto">
+        I can create custom digital assets tailored to your specific project needs. 
+        From unique illustrations to specialized UI components.
+      </p>
+      <a 
+        href="/contact" 
+        class="inline-block bg-warmBrown text-white px-8 py-3 rounded-lg hover:bg-cognac transition-colors font-medium"
+      >
+        Get Custom Assets
+      </a>
+    </div>
+  </div>
+</section>
